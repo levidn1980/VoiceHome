@@ -1,0 +1,104 @@
+import SwiftUI
+
+@main
+struct VoiceHomeApp: App {
+    @StateObject private var model = AppModel.shared
+    @StateObject private var speech = SpeechService.shared
+
+    var body: some Scene {
+        WindowGroup {
+            RootView()
+                .environmentObject(model)
+                .environmentObject(speech)
+                .tint(Color.brand)
+                .onAppear {
+                    let appModel = model
+                    speech.onSpoke = { [weak appModel] text, routineID in
+                        appModel?.record(text, routineID: routineID)
+                    }
+                }
+        }
+    }
+}
+
+struct RootView: View {
+    @EnvironmentObject private var model: AppModel
+    @EnvironmentObject private var speech: SpeechService
+
+    // Launch argument "-startTab N" opens a given tab (used for automatic screenshots).
+    @State private var selectedTab = UserDefaults.standard.integer(forKey: "startTab")
+
+    var body: some View {
+        Group {
+            if model.settings.familyMode {
+                FamilyRemoteView()
+            } else {
+                tabs
+            }
+        }
+        .dynamicTypeSize(typeSizes)
+        .safeAreaInset(edge: .top, spacing: 0) {
+            if speech.isSpeaking {
+                SpeakingBar()
+            } else if let routine = speech.lastCombinedRoutine {
+                CombinedFallbackBar(routine: routine)
+            }
+        }
+        .animation(.easeInOut(duration: 0.2), value: speech.isSpeaking)
+        .fullScreenCover(isPresented: Binding(
+            get: { !model.settings.onboardingDone },
+            set: { shown in if !shown { model.settings.onboardingDone = true } }
+        )) {
+            OnboardingView()
+        }
+        // Links from the widget: voicehome://speak?text=…  and  voicehome://routine?id=…
+        .onOpenURL(perform: handle)
+    }
+
+    private var tabs: some View {
+        TabView(selection: $selectedTab) {
+            NavigationStack { RemoteView(selectedTab: $selectedTab) }
+                .tabItem { Label("Remote", systemImage: "dot.radiowaves.left.and.right") }
+                .tag(0)
+
+            NavigationStack { RoutinesView() }
+                .tabItem { Label("Routines", systemImage: "play.square.stack") }
+                .tag(1)
+
+            NavigationStack { RoomsView() }
+                .tabItem { Label("Rooms", systemImage: "door.left.hand.closed") }
+                .tag(2)
+
+            NavigationStack { SettingsView() }
+                .tabItem { Label("Settings", systemImage: "gearshape") }
+                .tag(3)
+        }
+    }
+
+    private var typeSizes: ClosedRange<DynamicTypeSize> {
+        model.settings.largeText || model.settings.familyMode
+            ? DynamicTypeSize.xxLarge...DynamicTypeSize.accessibility3
+            : DynamicTypeSize.xSmall...DynamicTypeSize.accessibility5
+    }
+
+    private func handle(_ url: URL) {
+        guard url.scheme == "voicehome" else { return }
+        let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
+        func value(_ name: String) -> String? { items.first(where: { $0.name == name })?.value }
+
+        switch url.host {
+        case "speak":
+            if let text = value("text") {
+                if !model.settings.familyMode { selectedTab = 0 }
+                speech.speak(text, settings: model.settings)
+            }
+        case "routine":
+            if let id = value("id").flatMap(UUID.init(uuidString:)), let routine = model.routine(id) {
+                if !model.settings.familyMode { selectedTab = 1 }
+                speech.run(routine, settings: model.settings)
+            }
+        default:
+            break
+        }
+    }
+}
