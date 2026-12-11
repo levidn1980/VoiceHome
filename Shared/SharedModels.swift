@@ -3,9 +3,9 @@ import Foundation
 // Code in this folder is compiled into BOTH the app and the widget extension.
 
 /// App Group shared by the app and the widget. Must match the entitlements files.
-/// Change "com.yourcompany.voicehome" to your own Bundle ID (see README).
+/// Must be registered on developer.apple.com and enabled for both App IDs (see CODEMAGIC.md).
 enum AppGroup {
-    static let id = "group.com.yourcompany.voicehome"
+    static let id = "group.com.levidn1980.voicehome"
     static var defaults: UserDefaults { UserDefaults(suiteName: id) ?? .standard }
 }
 

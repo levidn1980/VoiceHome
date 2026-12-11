@@ -7,8 +7,8 @@ enum ExternalApps {
 }
 
 /// Your own web pages, required by the App Store.
-/// After turning on GitHub Pages (see README), replace YOUR-GITHUB-USERNAME.
+/// Served by GitHub Pages from the docs/ folder (see README).
 enum AppLinks {
-    static let privacy = URL(string: "https://YOUR-GITHUB-USERNAME.github.io/VoiceHome/privacy.html")!
-    static let support = URL(string: "https://YOUR-GITHUB-USERNAME.github.io/VoiceHome/support.html")!
+    static let privacy = URL(string: "https://levidn1980.github.io/VoiceHome/privacy.html")!
+    static let support = URL(string: "https://levidn1980.github.io/VoiceHome/support.html")!
 }

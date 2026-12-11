@@ -5,8 +5,7 @@ name: Build iOS app
 #  • "Run workflow" with "upload" ticked: signs the app and sends it to App Store Connect / TestFlight.
 
 on:
-  push:
-    branches: [main]
+  # Runs only when you press "Run workflow" (Codemagic is the main build service).
   workflow_dispatch:
     inputs:
       upload:
@@ -16,7 +15,7 @@ on:
 
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4

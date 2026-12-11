@@ -1,5 +1,7 @@
 # Voice Home: đưa app lên App Store mà không cần Mac
 
+> **Dùng Codemagic?** Làm theo file **[CODEMAGIC.md](CODEMAGIC.md)**: hướng dẫn đầy đủ từ build thử đến gửi lên App Store. Hướng dẫn GitHub Actions bên dưới chỉ là cách dự phòng (workflow GitHub hiện chỉ chạy khi bạn bấm *Run workflow*).
+
 Bạn chỉ cần **trình duyệt web** (Chrome, Edge…) trên máy tính Windows hoặc laptop. Việc build app chạy trên **máy Mac ảo của GitHub** (GitHub Actions). Bạn không phải cài Xcode hay bất kỳ phần mềm nào.
 
 Bạn sẽ dùng 3 trang web:
