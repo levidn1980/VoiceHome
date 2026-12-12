@@ -108,7 +108,19 @@ workflows:
           fi
           python3 - <<'PY'
           import json, os, re, textwrap
-          raw = os.environ["APP_STORE_CONNECT_PRIVATE_KEY"]
+          raw = os.environ["APP_STORE_CONNECT_PRIVATE_KEY"].strip()
+          # Codemagic can give a file reference instead of the key itself.
+          for prefix in ("@file:", "@env:"):
+              if raw.startswith(prefix):
+                  ref = raw[len(prefix):]
+                  print("Key check: value is a", prefix, "reference")
+                  raw = open(os.path.expanduser(ref)).read() if prefix == "@file:" else os.environ[ref]
+          if os.path.isfile(os.path.expanduser(raw)):
+              print("Key check: value is a file path")
+              raw = open(os.path.expanduser(raw)).read()
+          if "PRIVATE KEY" not in raw and len(raw) < 150:
+              safe = raw[:12] if raw[:1] in "@/~$" else "(hidden)"
+              print("Key check: unexpected value, length", len(raw), "starts with", safe)
           # Codemagic may store the key with literal "\n" or without line breaks.
           raw = raw.replace("\\n", "\n").replace("\r", "")
           body = re.sub(r"-----(BEGIN|END)[A-Z ]*-----", "", raw)
