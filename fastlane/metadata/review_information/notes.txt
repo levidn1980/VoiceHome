@@ -1,0 +1,20 @@
+Thank you for reviewing Voice Home.
+
+What it is: a voice remote and routine player for smart speakers. When the user taps a button, routine, Home Screen widget or asks Siri, the iPhone speaks the speaker's wake word and the request out loud with AVSpeechSynthesizer. A nearby smart speaker hears it and responds. The app does not pair with, sign in to, or control any device or account directly.
+
+How to test without a smart speaker: turn the volume up and tap Remote → Quick buttons → "Lights On". You will hear "Hey Google, turn on the lights". The teal bar at the top shows what is being said and has a Stop button.
+
+What is different from command-list apps:
+1. Routines (Routines tab): several requests in a row. Run "Good Night".
+2. Smart wait (Settings → Speaking): optional. With microphone permission, the app measures only the room's sound level on-device to wait until the speaker has finished answering before the next step. Nothing is recorded or sent.
+3. Gemini mode (Settings → Your speaker → Gemini for Home): a routine can be spoken as one natural sentence; "Run step by step" is offered as a fallback.
+4. Siri / Shortcuts: "Run Good Night in Voice Home" (App Intents + App Shortcuts).
+5. Configurable Home Screen widget (small/medium/large) and a Live Activity with a Stop button while a routine runs.
+6. Family mode (Settings → Family mode): a locked screen of large buttons with custom (e.g. Vietnamese) labels and an optional PIN. Demo PIN: none is set by default.
+7. Rooms tab: commands generated from the user's own room and device names. Voice Lab: voice, speed, pitch, volume.
+
+Background audio: used only so a routine that is already running keeps speaking if the screen locks; it stops when the routine ends.
+
+Privacy: no account, no analytics, no ads. All data stays on the device.
+
+Trademarks: Voice Home is independent and not affiliated with Google or Amazon. Assistant names appear only so users can pick which wake word to say (nominative use). Name, icon and design are our own.

@@ -92,7 +92,7 @@ workflows:
       - screenshots/*.png
 
   upload-screenshots:
-    name: 4. Upload screenshots to App Store
+    name: 4. Upload screenshots + store text
     max_build_duration: 30
     instance_type: mac_mini_m2
     integrations:
@@ -115,7 +115,7 @@ workflows:
               "in_house": False,
           }, open("/tmp/asc_key.json", "w"))
           PY
-      - name: Upload screenshots (replaces existing ones)
+      - name: Upload screenshots and store text (replaces existing ones)
         script: |
           fastlane deliver \
             --api_key_path /tmp/asc_key.json \
@@ -124,7 +124,9 @@ workflows:
             --screenshots_path fastlane/screenshots \
             --overwrite_screenshots true \
             --skip_binary_upload true \
-            --skip_metadata true \
+            --metadata_path fastlane/metadata \
+            --skip_metadata false \
+            --precheck_include_in_app_purchases false \
             --skip_app_version_update true \
             --submit_for_review false \
             --run_precheck_before_submit false \
