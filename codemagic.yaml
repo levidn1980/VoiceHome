@@ -90,3 +90,43 @@ workflows:
         script: bash scripts/screenshots.sh build/dd/Build/Products/Debug-iphonesimulator/VoiceHome.app screenshots
     artifacts:
       - screenshots/*.png
+
+  upload-screenshots:
+    name: 4. Upload screenshots to App Store
+    max_build_duration: 30
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: VoiceHome ASC Key
+    scripts:
+      - name: Install fastlane
+        script: gem install fastlane --no-document
+      - name: Prepare API key
+        script: |
+          if [ -z "$APP_STORE_CONNECT_PRIVATE_KEY" ]; then
+            echo "ERROR: App Store Connect key not found. Check the integration name 'VoiceHome ASC Key'."
+            exit 1
+          fi
+          python3 - <<'PY'
+          import json, os
+          json.dump({
+              "key_id": os.environ["APP_STORE_CONNECT_KEY_IDENTIFIER"],
+              "issuer_id": os.environ["APP_STORE_CONNECT_ISSUER_ID"],
+              "key": os.environ["APP_STORE_CONNECT_PRIVATE_KEY"],
+              "in_house": False,
+          }, open("/tmp/asc_key.json", "w"))
+          PY
+      - name: Upload screenshots (replaces existing ones)
+        script: |
+          fastlane deliver \
+            --api_key_path /tmp/asc_key.json \
+            --app_identifier com.levidn1980.voicehome \
+            --platform ios \
+            --screenshots_path fastlane/screenshots \
+            --overwrite_screenshots true \
+            --skip_binary_upload true \
+            --skip_metadata true \
+            --skip_app_version_update true \
+            --submit_for_review false \
+            --run_precheck_before_submit false \
+            --force true
+          rm -f /tmp/asc_key.json
