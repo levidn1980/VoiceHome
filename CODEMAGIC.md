@@ -76,7 +76,7 @@ Cần có tài khoản **Apple Developer Program** (99 USD/năm).
 
 ## Phần F. Gửi Apple duyệt
 
-1. Bật trang Privacy/Support: GitHub → repo VoiceHome → **Settings → Pages** → Source **Deploy from a branch**, Branch `main`, thư mục `/docs` → Save. Trước đó, sửa `YOUR-EMAIL@example.com` trong `docs/privacy.html` và `docs/support.html` thành email của bạn.
+1. Bật trang Privacy/Support: GitHub → repo VoiceHome → **Settings → Pages** → Source **Deploy from a branch**, Branch `main`, thư mục `/docs` → Save. Trước đó, sửa `viltt1710@icloud.com` trong `docs/privacy.html` và `docs/support.html` thành email của bạn.
 2. Trong App Store Connect, điền trang app theo file **`APP_STORE_TEXT.md`**: tên, mô tả, từ khoá, ảnh chụp màn hình, App Privacy, URL Privacy/Support và **App Review Notes**.
 3. Chọn bản build trong mục **Build** → **Add for Review** → **Submit**.
 

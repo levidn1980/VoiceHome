@@ -48,7 +48,7 @@ Muốn đổi tên hiện dưới icon thì sửa dòng `CFBundleDisplayName: Vo
 
 Thư mục `docs/` đã có sẵn 2 trang web `privacy.html` và `support.html`.
 
-1. Trên GitHub, mở `docs/privacy.html` và `docs/support.html`. Bấm ✏️, thay `YOUR-EMAIL@example.com` bằng email của bạn rồi Commit.
+1. Trên GitHub, mở `docs/privacy.html` và `docs/support.html`. Bấm ✏️, thay `viltt1710@icloud.com` bằng email của bạn rồi Commit.
 2. Vào **Settings → Pages**, phần Source chọn **Deploy from a branch**, Branch chọn `main` và thư mục `/docs`, rồi bấm Save.
 3. Khoảng 1–2 phút sau, trang có địa chỉ `https://TÊN-GITHUB-CỦA-BẠN.github.io/VoiceHome/privacy.html`.
 4. Mở `VoiceHome/Services/ExternalApps.swift`, thay `YOUR-GITHUB-USERNAME` bằng tên GitHub của bạn (có 2 chỗ) rồi Commit.
