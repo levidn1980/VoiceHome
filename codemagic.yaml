@@ -107,14 +107,22 @@ workflows:
             exit 1
           fi
           python3 - <<'PY'
-          import json, os
+          import json, os, re, textwrap
+          raw = os.environ["APP_STORE_CONNECT_PRIVATE_KEY"]
+          # Codemagic may store the key with literal "\n" or without line breaks.
+          raw = raw.replace("\\n", "\n").replace("\r", "")
+          body = re.sub(r"-----(BEGIN|END)[A-Z ]*-----", "", raw)
+          body = re.sub(r"\s+", "", body)
+          pem = "-----BEGIN PRIVATE KEY-----\n" + "\n".join(textwrap.wrap(body, 64)) + "\n-----END PRIVATE KEY-----\n"
+          print("Key check: base64 length", len(body), "(should be about 184)")
           json.dump({
-              "key_id": os.environ["APP_STORE_CONNECT_KEY_IDENTIFIER"],
-              "issuer_id": os.environ["APP_STORE_CONNECT_ISSUER_ID"],
-              "key": os.environ["APP_STORE_CONNECT_PRIVATE_KEY"],
+              "key_id": os.environ["APP_STORE_CONNECT_KEY_IDENTIFIER"].strip(),
+              "issuer_id": os.environ["APP_STORE_CONNECT_ISSUER_ID"].strip(),
+              "key": pem,
               "in_house": False,
           }, open("/tmp/asc_key.json", "w"))
           PY
+          ruby -ropenssl -rjson -e 'OpenSSL::PKey.read(JSON.parse(File.read("/tmp/asc_key.json"))["key"]); puts "Key check: OK, Ruby can read the key"'
       - name: Upload screenshots and store text (replaces existing ones)
         script: |
           export FASTLANE_SKIP_UPDATE_CHECK=1 FASTLANE_OPT_OUT_USAGE=1
