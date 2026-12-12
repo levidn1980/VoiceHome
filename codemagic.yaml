@@ -117,18 +117,6 @@ workflows:
           PY
       - name: Upload screenshots and store text (replaces existing ones)
         script: |
-          fastlane deliver \
-            --api_key_path /tmp/asc_key.json \
-            --app_identifier com.levidn1980.voicehome \
-            --platform ios \
-            --screenshots_path fastlane/screenshots \
-            --overwrite_screenshots true \
-            --skip_binary_upload true \
-            --metadata_path fastlane/metadata \
-            --skip_metadata false \
-            --precheck_include_in_app_purchases false \
-            --skip_app_version_update true \
-            --submit_for_review false \
-            --run_precheck_before_submit false \
-            --force true
+          export FASTLANE_SKIP_UPDATE_CHECK=1 FASTLANE_OPT_OUT_USAGE=1
+          fastlane deliver --verbose
           rm -f /tmp/asc_key.json
