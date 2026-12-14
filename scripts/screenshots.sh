@@ -26,12 +26,22 @@ xcrun simctl launch "$DEVICE" "$BUNDLE_ID"
 sleep 5
 xcrun simctl io "$DEVICE" screenshot "$OUT/0-welcome.png"
 
-names=(1-remote 2-routines 3-rooms 4-settings)
-for tab in 0 1 2 3; do
+shot() { # shot <file name> <launch arguments...>
+  local name="$1"; shift
   xcrun simctl terminate "$DEVICE" "$BUNDLE_ID" 2>/dev/null || true
-  xcrun simctl launch "$DEVICE" "$BUNDLE_ID" -startTab "$tab" -skipOnboarding YES
+  xcrun simctl launch "$DEVICE" "$BUNDLE_ID" -skipOnboarding YES "$@"
   sleep 5
-  xcrun simctl io "$DEVICE" screenshot "$OUT/${names[$tab]}.png"
-done
+  xcrun simctl io "$DEVICE" screenshot "$OUT/$name.png"
+}
+
+shot 1-remote   -startTab 0
+shot 2-routines -startTab 1
+shot 3-rooms    -startTab 2
+shot 4-settings -startTab 3
+shot 5-running  -startTab 1 -screenshotScene running
+shot 6-editor   -startTab 1 -screenshotScene editor
+shot 7-voicelab -startTab 3 -screenshotScene voicelab
+# Family mode stays on after this launch, so it must be the last one.
+shot 8-family   -screenshotScene family
 
 ls -la "$OUT"

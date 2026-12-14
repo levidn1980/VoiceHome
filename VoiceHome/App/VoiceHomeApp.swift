@@ -27,6 +27,9 @@ struct RootView: View {
 
     // Launch argument "-startTab N" opens a given tab (used for automatic screenshots).
     @State private var selectedTab = UserDefaults.standard.integer(forKey: "startTab")
+    // Launch argument "-screenshotScene NAME" prepares a screen for automatic App Store screenshots.
+    @State private var scene = UserDefaults.standard.string(forKey: "screenshotScene") ?? ""
+    @State private var showScene = false
 
     var body: some View {
         Group {
@@ -53,9 +56,54 @@ struct RootView: View {
         }
         // Links from the widget: voicehome://speak?text=…  and  voicehome://routine?id=…
         .onOpenURL(perform: handle)
+        .task { await prepareScreenshotScene() }
+    }
+
+    private var sampleRoutine: Routine? {
+        model.routines.first(where: { $0.name == "Good Night" }) ?? model.routines.first
+    }
+
+    @ViewBuilder
+    private var sceneView: some View {
+        switch scene {
+        case "editor":
+            if let routine = sampleRoutine {
+                NavigationStack { RoutineEditorView(original: routine) }
+            }
+        case "voicelab":
+            NavigationStack { VoiceLabView() }
+        default:
+            EmptyView()
+        }
+    }
+
+    private func prepareScreenshotScene() async {
+        switch scene {
+        case "family":
+            model.settings.familyMode = true
+        case "editor", "voicelab":
+            showScene = true
+        case "running":
+            try? await Task.sleep(for: .seconds(1))
+            if let routine = sampleRoutine {
+                speech.run(routine, settings: model.settings, stepByStep: true)
+            }
+        default:
+            break
+        }
     }
 
     private var tabs: some View {
+        tabView
+            .fullScreenCover(isPresented: $showScene) {
+                sceneView
+                    .environmentObject(model)
+                    .environmentObject(speech)
+                    .tint(Color.brand)
+            }
+    }
+
+    private var tabView: some View {
         TabView(selection: $selectedTab) {
             NavigationStack { RemoteView(selectedTab: $selectedTab) }
                 .tabItem { Label("Remote", systemImage: "dot.radiowaves.left.and.right") }
