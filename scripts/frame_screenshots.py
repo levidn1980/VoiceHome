@@ -1,0 +1,106 @@
+"""Turn raw simulator screenshots into App Store marketing screenshots.
+
+Usage: python3 scripts/frame_screenshots.py <raw folder> <output folder>
+Writes medium-N-*.png (1206x2622) and large-N-*.png (1320x2868) for 7 slides.
+"""
+import os
+import sys
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+FONT_HEAD = os.path.join(HERE, "fonts", "InterDisplay-ExtraBold.otf")
+FONT_SUB = os.path.join(HERE, "fonts", "Inter-Medium.otf")
+W, H = 1320, 2868
+
+# (raw file, output name, headline, subline). The first three show what makes the app different.
+SLIDES = [
+    ("5-running.png", "1-routines-run", "Whole routines,\none tap", "Every step spoken in order. Smart\nwait lets your speaker answer first."),
+    ("6-editor.png", "2-build-routine", "Build routines\nyour way", "Add steps, set the pause, or send\nit as one natural sentence."),
+    ("8-family.png", "3-family-mode", "Big buttons for\nthe whole family", "Labels in your own language.\nOptional PIN lock."),
+    ("1-remote.png", "4-quick-commands", "Quick commands,\nno shouting", "Lights, music and timers,\nready at your fingertips."),
+    ("3-rooms.png", "5-rooms", "Commands that\nknow your rooms", "Built from your own room\nand device names."),
+    ("7-voicelab.png", "6-voice-lab", "Tune the voice your\nspeaker hears best", "Voice, speed, pitch and the\npause after the wake word."),
+    ("0-welcome.png", "7-private", "Private\nby design", "No account, no ads, no tracking.\nEverything stays on your iPhone."),
+]
+
+
+def rounded_mask(size, r, ss=4):
+    w, h = size
+    m = Image.new("L", (w * ss, h * ss), 0)
+    ImageDraw.Draw(m).rounded_rectangle([0, 0, w * ss - 1, h * ss - 1], r * ss, fill=255)
+    return m.resize(size, Image.LANCZOS)
+
+
+def background():
+    top, bot = (16, 122, 112), (9, 61, 66)
+    g = Image.new("RGB", (1, H))
+    for y in range(H):
+        t = y / (H - 1)
+        g.putpixel((0, y), tuple(int(top[i] + (bot[i] - top[i]) * t) for i in range(3)))
+    bg = g.resize((W, H))
+    glow = Image.new("L", (W // 4, H // 4), 0)
+    ImageDraw.Draw(glow).ellipse([W // 4 * 0.15, H // 4 * 0.38, W // 4 * 0.85, H // 4 * 0.70], fill=110)
+    glow = glow.filter(ImageFilter.GaussianBlur(40)).resize((W, H), Image.BILINEAR)
+    bg.paste(Image.new("RGB", (W, H), (245, 158, 11)), (0, 0), glow)
+    return bg
+
+
+def center_text(d, text, font, y, fill, spacing):
+    box = d.multiline_textbbox((0, 0), text, font=font, spacing=spacing, align="center")
+    d.multiline_text(((W - (box[2] - box[0])) / 2 - box[0], y), text, font=font, fill=fill, spacing=spacing, align="center")
+    return y + box[3]
+
+
+def fit_font(d, text, path, size, max_w):
+    while size > 40:
+        f = ImageFont.truetype(path, size)
+        box = d.multiline_textbbox((0, 0), text, font=f, spacing=18, align="center")
+        if box[2] - box[0] <= max_w:
+            return f
+        size -= 4
+    return ImageFont.truetype(path, size)
+
+
+def slide(src, head, sub):
+    img = background()
+    d = ImageDraw.Draw(img)
+    y = center_text(d, head, fit_font(d, head, FONT_HEAD, 112, W - 120), 190, (255, 255, 255), 18)
+    center_text(d, sub, fit_font(d, sub, FONT_SUB, 54, W - 140), y + 56, (253, 230, 170), 16)
+
+    shot = Image.open(src).convert("RGB")
+    sw = 900
+    sh = round(shot.height * sw / shot.width)
+    shot = shot.resize((sw, sh), Image.LANCZOS)
+    bez = 28
+    pw, ph = sw + 2 * bez, sh + 2 * bez
+    px, py = (W - pw) // 2, 760
+
+    sm = Image.new("L", (W // 4, H // 4), 0)
+    ImageDraw.Draw(sm).rounded_rectangle([px // 4, (py + 40) // 4, (px + pw) // 4, (py + ph + 40) // 4], 38, fill=150)
+    sm = sm.filter(ImageFilter.GaussianBlur(14)).resize((W, H), Image.BILINEAR)
+    img.paste(Image.new("RGB", (W, H), (2, 20, 22)), (0, 0), sm)
+
+    img.paste(Image.new("RGB", (pw, ph), (17, 17, 17)), (px, py), rounded_mask((pw, ph), 150))
+    img.paste(shot, (px + bez, py + bez), rounded_mask((sw, sh), 124))
+    iw, ih = 250, 72
+    img.paste(Image.new("RGB", (iw, ih), (0, 0, 0)), (px + (pw - iw) // 2, py + bez + 26), rounded_mask((iw, ih), ih // 2))
+    return img
+
+
+def main(raw, out):
+    os.makedirs(out, exist_ok=True)
+    for f in os.listdir(out):
+        if f.endswith(".png"):
+            os.remove(os.path.join(out, f))
+    for src, name, head, sub in SLIDES:
+        path = os.path.join(raw, src)
+        if not os.path.exists(path):
+            sys.exit(f"Missing raw screenshot: {path}")
+        im = slide(path, head, sub)
+        im.save(os.path.join(out, f"large-{name}.png"))
+        im.resize((1206, 2622), Image.LANCZOS).save(os.path.join(out, f"medium-{name}.png"))
+        print("made", name)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1], sys.argv[2])
