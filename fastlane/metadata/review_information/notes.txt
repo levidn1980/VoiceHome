@@ -1,20 +1,33 @@
 Thank you for reviewing Voice Home.
 
-What it is: a voice remote and routine player for smart speakers. When the user taps a button, routine, Home Screen widget or asks Siri, the iPhone speaks the speaker's wake word and the request out loud with AVSpeechSynthesizer. A nearby smart speaker hears it and responds. The app does not pair with, sign in to, or control any device or account directly.
+WHAT IT IS
+Voice Home is a voice remote and routine player for smart speakers. When the user taps a button, a routine, a Home Screen widget or asks Siri, the iPhone speaks the wake word and the request out loud (AVSpeechSynthesizer). A smart speaker nearby hears it and responds. The app does not pair with, sign in to, or control any device or account directly.
 
-How to test without a smart speaker: turn the volume up and tap Remote → Quick buttons → "Lights On". You will hear "Hey Google, turn on the lights". The teal bar at the top shows what is being said and has a Stop button.
+HOW TO TEST (no smart speaker needed)
+1. Turn the volume up. Remote tab > Quick buttons > "Lights On". You will hear the wake word and "turn on the lights". The bar at the top shows the text and has a Stop button.
+2. Routines tab > "Good Night" > play. Three requests are spoken in order with a pause between them.
+3. Settings > Family mode > turn on to see the large-button screen (no PIN is set by default).
 
-What is different from command-list apps:
-1. Routines (Routines tab): several requests in a row. Run "Good Night".
-2. Smart wait (Settings → Speaking): optional. With microphone permission, the app measures only the room's sound level on-device to wait until the speaker has finished answering before the next step. Nothing is recorded or sent.
-3. Gemini mode (Settings → Your speaker → Gemini for Home): a routine can be spoken as one natural sentence; "Run step by step" is offered as a fallback.
-4. Siri / Shortcuts: "Run Good Night in Voice Home" (App Intents + App Shortcuts).
-5. Configurable Home Screen widget (small/medium/large) and a Live Activity with a Stop button while a routine runs.
-6. Family mode (Settings → Family mode): a locked screen of large buttons with custom (e.g. Vietnamese) labels and an optional PIN. Demo PIN: none is set by default.
-7. Rooms tab: commands generated from the user's own room and device names. Voice Lab: voice, speed, pitch, volume.
+COMPETITOR ANALYSIS: HOW VOICE HOME IS DIFFERENT
+Most existing apps for smart-speaker owners fall into two groups: (a) setup guides that explain how to install and connect a speaker, and (b) static lists of voice commands to read, sometimes with a "speak this" button. Voice Home is neither. It contains no setup guide and no copied command catalog as its core content. Its purpose is to run the user's own requests and routines hands-free:
 
-Background audio: used only so a routine that is already running keeps speaking if the screen locks; it stops when the routine ends.
+1. Multi-step routines: users build their own sequence (e.g. lights off, set alarm, play music) and the app speaks each step in order. Command-list apps speak one phrase at a time.
+2. Smart wait (optional, Settings > Speaking): with microphone permission, the app measures only the room's sound level on-device and waits until the speaker has finished answering before the next step. Nothing is recorded, stored or sent.
+3. One-sentence mode for newer AI assistants: a routine can be combined into one natural sentence, with a one-tap step-by-step fallback.
+4. System integration: App Intents and App Shortcuts ("Run Good Night in Voice Home" from Siri or Shortcuts), a configurable Home Screen widget (small, medium, large), and a Live Activity with a Stop button while a routine runs.
+5. Family mode: a locked screen of large buttons for elderly relatives and children, with labels in the family's own language (e.g. Vietnamese) while the speaker still hears the command it understands, plus an optional PIN.
+6. Rooms: commands are generated from the user's own room and device names, so they match the user's home.
+7. Voice Lab: choose voice, speed, pitch, volume and the pause after the wake word so the speaker recognizes the request reliably.
+8. Personal library: favorites, custom commands, a command builder, history and suggestions based on use.
 
-Privacy: no account, no analytics, no ads. All data stays on the device.
+In short, competing apps tell users what to say; Voice Home says it for them, in sequence, timed to the speaker's answers, from Siri, widgets and the Lock Screen. Name, icon, screenshots, code and design are original.
 
-Trademarks: Voice Home is independent and not affiliated with Google or Amazon. Assistant names appear only so users can pick which wake word to say (nominative use). Name, icon and design are our own.
+TECHNICAL NOTES
+- Background audio is used only so a routine that is already running keeps speaking if the screen locks. It stops when the routine ends.
+- Microphone is optional and used only for Smart wait level metering. No audio is recorded or transmitted.
+
+PRIVACY
+No account, no analytics, no ads, no tracking. All data stays on the device.
+
+TRADEMARKS
+Voice Home is independent and not affiliated with Google LLC or Amazon.com, Inc. Assistant names appear only so users can choose which wake word to say (nominative use). They are not used in the app name, icon or keywords.
