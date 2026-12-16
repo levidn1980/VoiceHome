@@ -47,7 +47,8 @@ workflows:
         script: brew install xcodegen
       - name: Set build number
         script: |
-          NUMBER=$(( ${PROJECT_BUILD_NUMBER:-1} + 1 ))
+          # Time-based number (year, day of year, hour, minute, UTC) so it is always new and always larger.
+          NUMBER=$(date -u +%y%j%H%M | sed 's/^0*//')
           sed -i '' "s/CURRENT_PROJECT_VERSION: \"1\"/CURRENT_PROJECT_VERSION: \"$NUMBER\"/" project.yml
           echo "Build number: $NUMBER"
       - name: Generate Xcode project
