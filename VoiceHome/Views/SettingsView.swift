@@ -96,6 +96,13 @@ struct SettingsView: View {
 
             Section {
                 Link(destination: AppLinks.privacy) { Label("Privacy Policy", systemImage: "hand.raised") }
+                if AdsManager.shared.privacyOptionsRequired {
+                    Button {
+                        Task { await AdsManager.shared.showPrivacyOptions() }
+                    } label: {
+                        Label("Ad privacy choices", systemImage: "checkmark.shield")
+                    }
+                }
                 Link(destination: AppLinks.support) { Label("Support", systemImage: "envelope") }
                 Button(role: .destructive) { confirmReset = true } label: {
                     Label("Reset app data", systemImage: "arrow.counterclockwise")

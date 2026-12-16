@@ -20,7 +20,7 @@ SLIDES = [
     ("1-remote.png", "4-quick-commands", "Quick commands,\nno shouting", "Lights, music and timers,\nready at your fingertips."),
     ("3-rooms.png", "5-rooms", "Commands that\nknow your rooms", "Built from your own room\nand device names."),
     ("7-voicelab.png", "6-voice-lab", "Tune the voice your\nspeaker hears best", "Voice, speed, pitch and the\npause after the wake word."),
-    ("0-welcome.png", "7-private", "Private\nby design", "No account, no ads, no tracking.\nEverything stays on your iPhone."),
+    ("0-welcome.png", "7-private", "Private\nby design", "No account needed. Your routines\nstay on your iPhone."),
 ]
 
 

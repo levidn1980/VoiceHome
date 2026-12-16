@@ -23,7 +23,7 @@ Copy từng phần dưới đây vào đúng ô trong App Store Connect. Bản n
 >
 > **Background audio:** used only so a routine that is already running keeps speaking if the screen locks; it stops when the routine ends.
 >
-> **Privacy:** no account, no analytics, no ads. All data stays on the device.
+> **Privacy:** no account, no analytics of our own. Ads by Google AdMob (see notes.txt).
 >
 > **Trademarks:** Voice Home is independent and not affiliated with Google or Amazon. Assistant names appear only so users can pick which wake word to say (nominative use). Name, icon and design are our own.
 
@@ -67,7 +67,7 @@ Copy từng phần dưới đây vào đúng ô trong App Store Connect. Bản n
 > Quick buttons, ideas in 10 groups, favorites, your own commands, a command builder, history and suggestions, large text, dark mode and VoiceOver support.
 >
 > PRIVATE BY DESIGN
-> No account, no ads, no tracking. Everything stays on your iPhone.
+> No account needed. Your routines and settings stay on your iPhone. Free with ads; Family mode has no ads.
 >
 > Works with smart speakers that respond to a spoken wake word. Voice Home is an independent app and is not affiliated with Google LLC or Amazon.com, Inc.
 
@@ -82,7 +82,7 @@ Copy từng phần dưới đây vào đúng ô trong App Store Connect. Bản n
 
 ## 3. App Privacy
 
-Chọn **"No, we do not collect data from this app"** → Data Not Collected.
+Từ bản có quảng cáo AdMob: KHÔNG chọn "Data Not Collected" nữa. Khai các loại dữ liệu AdMob thu thập (xem hướng dẫn trong chat).
 (Micro chỉ dùng trên máy và không lưu, không gửi đi, nên không tính là "thu thập".)
 
 **Privacy Policy URL:** `https://TÊN-GITHUB-CỦA-BẠN.github.io/VoiceHome/privacy.html`

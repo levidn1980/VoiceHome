@@ -24,6 +24,8 @@ struct VoiceHomeApp: App {
 struct RootView: View {
     @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var speech: SpeechService
+    @Environment(\.scenePhase) private var scenePhase
+    private let ads = AdsManager.shared
 
     // Launch argument "-startTab N" opens a given tab (used for automatic screenshots).
     @State private var selectedTab = UserDefaults.standard.integer(forKey: "startTab")
@@ -57,6 +59,12 @@ struct RootView: View {
         // Links from the widget: voicehome://speak?text=…  and  voicehome://routine?id=…
         .onOpenURL(perform: handle)
         .task { await prepareScreenshotScene() }
+        // Ads start once the welcome guide is closed (see Services/Ads.swift for the rules).
+        .task(id: model.settings.onboardingDone) { await ads.startIfNeeded(model: model) }
+        .onChange(of: scenePhase) { _, phase in ads.scenePhaseChanged(phase, model: model) }
+        .onChange(of: speech.isSpeaking) { _, speaking in
+            if speaking { ads.speakingStarted() } else { ads.speakingFinished(model: model) }
+        }
     }
 
     private var sampleRoutine: Routine? {
@@ -106,14 +114,17 @@ struct RootView: View {
     private var tabView: some View {
         TabView(selection: $selectedTab) {
             NavigationStack { RemoteView(selectedTab: $selectedTab) }
+                .safeAreaInset(edge: .bottom, spacing: 0) { BannerAdView() }
                 .tabItem { Label("Remote", systemImage: "dot.radiowaves.left.and.right") }
                 .tag(0)
 
             NavigationStack { RoutinesView() }
+                .safeAreaInset(edge: .bottom, spacing: 0) { BannerAdView() }
                 .tabItem { Label("Routines", systemImage: "play.square.stack") }
                 .tag(1)
 
             NavigationStack { RoomsView() }
+                .safeAreaInset(edge: .bottom, spacing: 0) { BannerAdView() }
                 .tabItem { Label("Rooms", systemImage: "door.left.hand.closed") }
                 .tag(2)
 

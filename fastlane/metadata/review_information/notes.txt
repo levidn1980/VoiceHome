@@ -27,7 +27,10 @@ TECHNICAL NOTES
 - Microphone is optional and used only for Smart wait level metering. No audio is recorded or transmitted.
 
 PRIVACY
-No account, no analytics, no ads, no tracking. All data stays on the device.
+No account and no analytics of our own. Commands, routines and settings stay on the device.
+
+ADS
+The app is free and shows Google AdMob ads: a banner at the bottom of the Remote, Routines and Rooms tabs, at most one app open ad per session (not on first launch), and at most one interstitial per session, shown only at a natural break after the speaker has answered, never while the iPhone is speaking. Ad audio is muted so it cannot reach the speaker. No ads in Family mode or during the welcome guide. Consent uses Google UMP, and tracking permission is asked with App Tracking Transparency; every feature works if the user declines.
 
 TRADEMARKS
 Voice Home is independent and not affiliated with Google LLC or Amazon.com, Inc. Assistant names appear only so users can choose which wake word to say (nominative use). They are not used in the app name, icon or keywords.

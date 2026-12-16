@@ -51,7 +51,7 @@ struct OnboardingView: View {
             point("play.circle.fill", "Tap a button, routine or widget.")
             point("speaker.wave.3.fill", "Your iPhone says the request out loud, wake word first.")
             point("hifispeaker.fill", "The smart speaker nearby hears it and answers.")
-            point("lock.fill", "No account, no ads, no tracking. Everything stays on your iPhone.")
+            point("lock.fill", "No account needed. Your routines and settings stay on your iPhone.")
         }
     }
 
