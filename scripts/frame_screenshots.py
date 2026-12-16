@@ -7,6 +7,9 @@ import os
 import sys
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from screen_is_drawn import is_drawn  # noqa: E402
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONT_HEAD = os.path.join(HERE, "fonts", "InterDisplay-ExtraBold.otf")
 FONT_SUB = os.path.join(HERE, "fonts", "Inter-Medium.otf")
@@ -96,6 +99,8 @@ def main(raw, out):
         path = os.path.join(raw, src)
         if not os.path.exists(path):
             sys.exit(f"Missing raw screenshot: {path}")
+        if not is_drawn(path):
+            sys.exit(f"Raw screenshot looks empty (app had not finished opening): {path}. Nothing was uploaded.")
         im = slide(path, head, sub)
         im.save(os.path.join(out, f"large-{name}.png"))
         im.resize((1206, 2622), Image.LANCZOS).save(os.path.join(out, f"medium-{name}.png"))
