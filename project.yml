@@ -44,8 +44,8 @@ targets:
         NSSupportsLiveActivities: true
         UIBackgroundModes: [audio]
         NSMicrophoneUsageDescription: "Smart wait listens to how loud the room is so a routine can wait until your speaker has finished answering. Nothing is recorded or sent."
-        # AdMob app ID. This is Google's sample ID; replace it with the real one from admob.google.com.
-        GADApplicationIdentifier: ca-app-pub-3940256099942544~1458002511
+        # AdMob app ID (admob.google.com → Apps → Voice Home).
+        GADApplicationIdentifier: ca-app-pub-3986633967125744~4213068868
         NSUserTrackingUsageDescription: "This lets ads be more relevant to you. Voice Home stays free thanks to ads. You can say no and still use every feature."
         SKAdNetworkItems:
           - SKAdNetworkIdentifier: cstr6suwn9.skadnetwork
