@@ -207,6 +207,16 @@ final class SpeechService: NSObject, ObservableObject {
         reset()
     }
 
+    /// Screenshot scene only: shows the "routine running" bar at step 2 without making any sound.
+    func showDemoProgress(_ routine: Routine) {
+        guard routine.steps.count > 1 else { return }
+        routineName = routine.name
+        total = routine.steps.count
+        step = 2
+        currentText = routine.steps[1]
+        isSpeaking = true
+    }
+
     private func reset() {
         isSpeaking = false
         isListening = false

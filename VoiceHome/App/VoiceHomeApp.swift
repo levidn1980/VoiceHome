@@ -88,13 +88,16 @@ struct RootView: View {
     private func prepareScreenshotScene() async {
         switch scene {
         case "family":
+            if model.settings.familyButtons.isEmpty {
+                model.settings.familyButtons = Array(model.routines.prefix(2).map { "r:\($0.id.uuidString)" }
+                    + model.quickCommands.prefix(4).map { "q:\($0.id.uuidString)" })
+            }
             model.settings.familyMode = true
         case "editor", "voicelab":
             showScene = true
         case "running":
-            try? await Task.sleep(for: .seconds(1))
             if let routine = sampleRoutine {
-                speech.run(routine, settings: model.settings, stepByStep: true)
+                speech.showDemoProgress(routine)
             }
         default:
             break
