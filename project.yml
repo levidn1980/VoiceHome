@@ -37,6 +37,8 @@ targets:
       path: VoiceHome/Info.plist
       properties:
         CFBundleDisplayName: Voice Home
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         UILaunchScreen:
           UIColorName: AccentColor
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
@@ -69,6 +71,8 @@ targets:
       path: VoiceHomeWidget/Info.plist
       properties:
         CFBundleDisplayName: Voice Home
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
     settings:
