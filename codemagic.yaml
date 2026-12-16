@@ -57,6 +57,12 @@ workflows:
         script: xcode-project use-profiles
       - name: Build signed IPA
         script: xcode-project build-ipa --project VoiceHome.xcodeproj --scheme VoiceHome
+      - name: Show version and build number
+        script: |
+          rm -rf /tmp/ipa && mkdir -p /tmp/ipa && unzip -q build/ios/ipa/*.ipa -d /tmp/ipa
+          PLIST=$(ls -d /tmp/ipa/Payload/*.app)/Info.plist
+          echo "Version: $(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$PLIST")"
+          echo "Build:   $(/usr/libexec/PlistBuddy -c 'Print CFBundleVersion' "$PLIST")"
     artifacts:
       - build/ios/ipa/*.ipa
       - /tmp/xcodebuild_logs/*.log
