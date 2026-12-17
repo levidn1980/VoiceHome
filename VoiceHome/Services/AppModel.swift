@@ -39,10 +39,21 @@ final class AppModel: ObservableObject {
         if UserDefaults.standard.bool(forKey: "skipOnboarding") {
             settings.onboardingDone = true
         }
-        if settings.familyButtons.isEmpty {
+        // Default routines and buttons get new IDs each time they are created, so save them once.
+        // Otherwise Family mode, the widget and Siri lose track of them after the next launch.
+        Self.save(quickCommands, key: Keys.quick)
+        Self.save(routines, key: Keys.routines)
+
+        // Drop Family mode buttons whose routine or command no longer exists.
+        let validIDs = Set(allFamilyCandidates.map(\.id))
+        let kept = settings.familyButtons.filter { validIDs.contains($0) }
+        if kept.isEmpty {
             settings.familyButtons = Array((routines.prefix(2).map { "r:\($0.id.uuidString)" }
                 + quickCommands.prefix(4).map { "q:\($0.id.uuidString)" }))
+        } else if kept.count != settings.familyButtons.count {
+            settings.familyButtons = kept
         }
+        Self.save(settings, key: Keys.settings)
         syncShared()
     }
 
