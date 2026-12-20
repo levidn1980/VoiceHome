@@ -1,2 +1,2 @@
-New: Voice Home is now free with ads. Family mode stays ad-free.
+Cleaner layout: no empty space where ads load.
 Improvements and fixes.

@@ -267,35 +267,60 @@ extension AdsManager: FullScreenContentDelegate {
 
 // MARK: Banner
 
-/// Anchored adaptive banner. Shown only when ads are allowed.
+/// Anchored adaptive banner. Takes no space until an ad has actually arrived,
+/// so users never see an empty strip when AdMob has no ad to show.
 struct BannerAdView: View {
     @EnvironmentObject private var model: AppModel
     @ObservedObject private var ads = AdsManager.shared
+    @State private var loaded = false
 
     var body: some View {
         if ads.canShowAds && !model.settings.familyMode {
-            GeometryReader { geo in
-                let size = largeAnchoredAdaptiveBanner(width: max(geo.size.width, 320))
-                BannerContainer(adSize: size)
-                    .frame(width: size.size.width, height: size.size.height)
-                    .frame(maxWidth: .infinity)
-            }
-            .frame(height: largeAnchoredAdaptiveBanner(width: UIScreen.main.bounds.width).size.height)
-            .background(.bar)
+            let size = largeAnchoredAdaptiveBanner(width: UIScreen.main.bounds.width)
+            BannerContainer(adSize: size, loaded: $loaded)
+                .frame(width: size.size.width, height: size.size.height)
+                .frame(maxWidth: .infinity)
+                .frame(height: loaded ? size.size.height : 1)
+                .opacity(loaded ? 1 : 0)
+                .clipped()
+                .background(loaded ? AnyShapeStyle(.bar) : AnyShapeStyle(.clear))
+                .animation(.easeOut(duration: 0.2), value: loaded)
         }
     }
 }
 
 private struct BannerContainer: UIViewRepresentable {
     let adSize: AdSize
+    @Binding var loaded: Bool
+
+    func makeCoordinator() -> Coordinator { Coordinator(loaded: $loaded) }
 
     func makeUIView(context: Context) -> BannerView {
         let banner = BannerView(adSize: adSize)
         banner.adUnitID = AdConfig.banner
         banner.rootViewController = AdsManager.topViewController()
+        banner.delegate = context.coordinator
         banner.load(Request())
         return banner
     }
 
     func updateUIView(_ uiView: BannerView, context: Context) {}
+
+    final class Coordinator: NSObject, BannerViewDelegate {
+        private var loaded: Binding<Bool>
+        init(loaded: Binding<Bool>) { self.loaded = loaded }
+
+        func bannerViewDidReceiveAd(_ bannerView: BannerView) {
+            DispatchQueue.main.async { self.loaded.wrappedValue = true }
+        }
+
+        func bannerView(_ bannerView: BannerView, didFailToReceiveAdWithError error: Error) {
+            DispatchQueue.main.async { self.loaded.wrappedValue = false }
+            // No ad right now (common for new apps). Try again in a minute.
+            DispatchQueue.main.asyncAfter(deadline: .now() + 60) { [weak bannerView] in
+                guard let bannerView, bannerView.window != nil else { return }
+                bannerView.load(Request())
+            }
+        }
+    }
 }
