@@ -34,17 +34,31 @@ def rounded_mask(size, r, ss=4):
     return m.resize(size, Image.LANCZOS)
 
 
-def background():
-    top, bot = (16, 122, 112), (9, 61, 66)
+# One colour per slide, in rainbow order like the app icon (red roof → violet).
+# (top colour, bottom colour) of each background gradient; all dark enough for white text.
+PALETTE = [
+    ((228, 56, 50), (150, 22, 58)),    # 1 red
+    ((226, 108, 24), (168, 48, 26)),   # 2 orange
+    ((28, 160, 78), (8, 96, 72)),      # 3 green
+    ((0, 146, 168), (0, 84, 120)),     # 4 teal
+    ((30, 116, 236), (18, 56, 168)),   # 5 blue
+    ((92, 78, 226), (48, 36, 150)),    # 6 indigo
+    ((168, 58, 206), (98, 28, 140)),   # 7 violet
+]
+GLOW = (255, 214, 70)  # warm yellow, like the icon's left roof
+
+
+def background(index):
+    top, bot = PALETTE[index % len(PALETTE)]
     g = Image.new("RGB", (1, H))
     for y in range(H):
         t = y / (H - 1)
         g.putpixel((0, y), tuple(int(top[i] + (bot[i] - top[i]) * t) for i in range(3)))
     bg = g.resize((W, H))
     glow = Image.new("L", (W // 4, H // 4), 0)
-    ImageDraw.Draw(glow).ellipse([W // 4 * 0.15, H // 4 * 0.38, W // 4 * 0.85, H // 4 * 0.70], fill=110)
+    ImageDraw.Draw(glow).ellipse([W // 4 * 0.15, H // 4 * 0.38, W // 4 * 0.85, H // 4 * 0.70], fill=80)
     glow = glow.filter(ImageFilter.GaussianBlur(40)).resize((W, H), Image.BILINEAR)
-    bg.paste(Image.new("RGB", (W, H), (245, 158, 11)), (0, 0), glow)
+    bg.paste(Image.new("RGB", (W, H), GLOW), (0, 0), glow)
     return bg
 
 
@@ -64,11 +78,11 @@ def fit_font(d, text, path, size, max_w):
     return ImageFont.truetype(path, size)
 
 
-def slide(src, head, sub):
-    img = background()
+def slide(src, head, sub, index):
+    img = background(index)
     d = ImageDraw.Draw(img)
     y = center_text(d, head, fit_font(d, head, FONT_HEAD, 112, W - 120), 190, (255, 255, 255), 18)
-    center_text(d, sub, fit_font(d, sub, FONT_SUB, 54, W - 140), y + 56, (253, 230, 170), 16)
+    center_text(d, sub, fit_font(d, sub, FONT_SUB, 54, W - 140), y + 56, (255, 244, 214), 16)
 
     shot = Image.open(src).convert("RGB")
     sw = 900
@@ -95,13 +109,13 @@ def main(raw, out):
     for f in os.listdir(out):
         if f.endswith(".png"):
             os.remove(os.path.join(out, f))
-    for src, name, head, sub in SLIDES:
+    for index, (src, name, head, sub) in enumerate(SLIDES):
         path = os.path.join(raw, src)
         if not os.path.exists(path):
             sys.exit(f"Missing raw screenshot: {path}")
         if not is_drawn(path):
             sys.exit(f"Raw screenshot looks empty (app had not finished opening): {path}. Nothing was uploaded.")
-        im = slide(path, head, sub)
+        im = slide(path, head, sub, index)
         im.save(os.path.join(out, f"large-{name}.png"))
         im.resize((1206, 2622), Image.LANCZOS).save(os.path.join(out, f"medium-{name}.png"))
         print("made", name)

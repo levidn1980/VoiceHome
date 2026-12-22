@@ -1,2 +1,3 @@
+New colorful app icon.
 Cleaner layout: no empty space where ads load.
 Improvements and fixes.
