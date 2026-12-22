@@ -100,13 +100,14 @@ struct RoutineEditorView: View {
                         set: { draft.familyLabel = $0.isEmpty ? nil : $0 }))
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack(spacing: 10) {
-                            ForEach(CommandCatalog.routineSymbols, id: \.self) { symbol in
+                            ForEach(Array(CommandCatalog.routineSymbols.enumerated()), id: \.element) { index, symbol in
+                                let tint = Palette.color(at: index)
                                 Button { draft.symbol = symbol } label: {
                                     Image(systemName: symbol)
                                         .font(.title3)
                                         .frame(width: 44, height: 44)
-                                        .background(draft.symbol == symbol ? Color.brand : Color(.tertiarySystemFill))
-                                        .foregroundStyle(draft.symbol == symbol ? Color.white : Color.primary)
+                                        .background(draft.symbol == symbol ? tint : tint.opacity(0.14))
+                                        .foregroundStyle(draft.symbol == symbol ? Color.white : tint)
                                         .clipShape(RoundedRectangle(cornerRadius: 10))
                                 }
                                 .buttonStyle(.plain)
@@ -120,8 +121,12 @@ struct RoutineEditorView: View {
 
                 Section {
                     ForEach(Array(draft.steps.enumerated()), id: \.offset) { index, step in
-                        HStack(alignment: .top) {
-                            Text("\(index + 1).").foregroundStyle(.secondary)
+                        HStack(alignment: .center, spacing: 12) {
+                            Text("\(index + 1)")
+                                .font(.caption.bold())
+                                .foregroundStyle(.white)
+                                .frame(width: 24, height: 24)
+                                .background(Palette.color(at: index), in: Circle())
                             Text(step)
                         }
                     }
@@ -136,7 +141,11 @@ struct RoutineEditorView: View {
                             .disabled(newStep.trimmingCharacters(in: .whitespaces).isEmpty)
                     }
                     Button { showPicker = true } label: {
-                        Label("Choose from ideas", systemImage: "list.bullet")
+                        Label {
+                            Text("Choose from ideas")
+                        } icon: {
+                            Image(systemName: "sparkles").foregroundStyle(Palette.purple)
+                        }
                     }
                 } header: {
                     Text("Steps, in order")
@@ -146,6 +155,7 @@ struct RoutineEditorView: View {
 
                 Section {
                     Toggle("Say as one sentence", isOn: $draft.oneSentence)
+                        .tint(Palette.purple)
                     if draft.oneSentence && draft.steps.count > 1 {
                         Text("“\(draft.combinedSentence)”")
                             .font(.subheadline)
@@ -171,7 +181,11 @@ struct RoutineEditorView: View {
                     Button {
                         speech.run(draft, settings: model.settings)
                     } label: {
-                        Label("Test this routine", systemImage: "play.fill")
+                        Label {
+                            Text("Test this routine")
+                        } icon: {
+                            Image(systemName: "play.circle.fill").foregroundStyle(Palette.orange)
+                        }
                     }
                     .disabled(draft.steps.isEmpty)
 

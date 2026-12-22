@@ -151,3 +151,30 @@ workflows:
     artifacts:
       - screenshots/*.png
       - fastlane/screenshots/en-US/*.png
+
+  preview-screenshots:
+    name: 6. Preview screenshots only (no upload)
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    environment:
+      xcode: latest
+    scripts:
+      - name: Install tools
+        script: |
+          brew install xcodegen
+          pip3 install --break-system-packages pillow || pip3 install pillow
+      - name: Build for Simulator
+        script: |
+          xcodegen generate
+          xcodebuild -project VoiceHome.xcodeproj -scheme VoiceHome \
+            -sdk iphonesimulator -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build/dd \
+            CODE_SIGNING_ALLOWED=NO build -quiet
+      - name: Take raw screenshots
+        script: bash scripts/screenshots.sh build/dd/Build/Products/Debug-iphonesimulator/VoiceHome.app screenshots
+      - name: Add headlines and phone frame
+        script: python3 scripts/frame_screenshots.py screenshots preview
+    artifacts:
+      - screenshots/*.png
+      - preview/*.png

@@ -28,7 +28,7 @@ struct OnboardingView: View {
                         model.settings.onboardingDone = true
                     }
                 }
-                .buttonStyle(PrimaryButtonStyle())
+                .buttonStyle(PrimaryButtonStyle(gradient: Color.rainbowGradient))
 
                 Button("Skip") { model.settings.onboardingDone = true }
                     .font(.subheadline)
@@ -163,13 +163,11 @@ struct OnboardingView: View {
                                      @ViewBuilder content: () -> Content) -> some View {
         ScrollView {
             VStack(spacing: 18) {
-                HStack(spacing: 16) {
-                    ForEach(symbols, id: \.self) { s in
-                        Image(systemName: s)
+                HStack(spacing: 14) {
+                    ForEach(Array(symbols.enumerated()), id: \.element) { index, s in
+                        IconBadge(symbol: s, color: [Palette.orange, Palette.purple, Palette.blue][index % 3], size: 78)
                     }
                 }
-                .font(.system(size: 52))
-                .foregroundStyle(Color.brand)
                 .padding(.top, 40)
                 .accessibilityHidden(true)
 
@@ -188,7 +186,7 @@ struct OnboardingView: View {
 
     private func point(_ symbol: String, _ text: String) -> some View {
         HStack(alignment: .top, spacing: 12) {
-            Image(systemName: symbol).foregroundStyle(Color.brand).frame(width: 26).accessibilityHidden(true)
+            Image(systemName: symbol).foregroundStyle(Palette.color(for: symbol)).frame(width: 26).accessibilityHidden(true)
             Text(text)
             Spacer(minLength: 0)
         }

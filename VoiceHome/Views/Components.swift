@@ -83,12 +83,19 @@ struct Screen<Content: View>: View {
 
 struct PrimaryButtonStyle: ButtonStyle {
     var color: Color = .brand
+    var gradient: LinearGradient? = nil
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.headline)
             .foregroundStyle(.white)
             .frame(maxWidth: .infinity, minHeight: 50)
-            .background(color.opacity(configuration.isPressed ? 0.8 : 1))
+            .background {
+                if let gradient {
+                    gradient.opacity(configuration.isPressed ? 0.8 : 1)
+                } else {
+                    color.opacity(configuration.isPressed ? 0.8 : 1)
+                }
+            }
             .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
     }
 }

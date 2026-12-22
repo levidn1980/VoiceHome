@@ -161,13 +161,26 @@ struct VoiceLabView: View {
     var body: some View {
         List {
             Section {
-                Picker("Language", selection: Binding(
+                Picker(selection: Binding(
                     get: { model.settings.voiceLanguage },
                     set: { model.settings.voiceLanguage = $0; model.settings.voiceIdentifier = nil })) {
                     ForEach(languages) { Text($0.name).tag($0.code) }
+                } label: {
+                    Label {
+                        Text("Language")
+                    } icon: {
+                        Image(systemName: "globe").foregroundStyle(Palette.green)
+                    }
                 }
             } footer: {
                 Text("Use the language your speaker is set to.")
+            }
+
+            Section("Sound") {
+                slider("Speed", symbol: "hare.fill", color: Palette.orange, value: $model.settings.rate, range: 0.35...0.6, format: { String(format: "%.0f%%", $0 / 0.5 * 100) })
+                slider("Pitch", symbol: "music.note", color: Palette.purple, value: $model.settings.pitch, range: 0.7...1.4, format: { String(format: "%.1f×", $0) })
+                slider("Volume", symbol: "speaker.wave.2.fill", color: Palette.blue, value: $model.settings.volume, range: 0.3...1.0, format: { String(format: "%.0f%%", $0 * 100) })
+                slider("Pause after wake word", symbol: "pause.circle.fill", color: Palette.pink, value: $model.settings.wakePause, range: 0.2...2.0, format: { String(format: "%.1f s", $0) })
             }
 
             Section {
@@ -190,13 +203,6 @@ struct VoiceLabView: View {
                 Text("For clearer voices, download an Enhanced or Premium voice in iPhone Settings → Accessibility → Spoken Content → Voices.")
             }
 
-            Section("Sound") {
-                slider("Speed", value: $model.settings.rate, range: 0.35...0.6, format: { String(format: "%.0f%%", $0 / 0.5 * 100) })
-                slider("Pitch", value: $model.settings.pitch, range: 0.7...1.4, format: { String(format: "%.1f×", $0) })
-                slider("Volume", value: $model.settings.volume, range: 0.3...1.0, format: { String(format: "%.0f%%", $0 * 100) })
-                slider("Pause after wake word", value: $model.settings.wakePause, range: 0.2...2.0, format: { String(format: "%.1f s", $0) })
-            }
-
             Section {
                 Button {
                     speech.preview("This is how your commands will sound.", settings: model.settings)
@@ -217,7 +223,13 @@ struct VoiceLabView: View {
     }
 
     private func voiceRow(name: String, detail: String, selected: Bool) -> some View {
-        HStack {
+        HStack(spacing: 12) {
+            Text(String(name.prefix(1)))
+                .font(.headline)
+                .foregroundStyle(.white)
+                .frame(width: 34, height: 34)
+                .background(Palette.color(for: name), in: Circle())
+                .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 Text(name).foregroundStyle(.primary)
                 Text(detail).font(.caption).foregroundStyle(.secondary)
@@ -236,15 +248,17 @@ struct VoiceLabView: View {
         }
     }
 
-    private func slider(_ title: String, value: Binding<Double>, range: ClosedRange<Double>,
-                        format: @escaping (Double) -> String) -> some View {
+    private func slider(_ title: String, symbol: String, color: Color, value: Binding<Double>,
+                        range: ClosedRange<Double>, format: @escaping (Double) -> String) -> some View {
         VStack(alignment: .leading, spacing: 4) {
-            HStack {
+            HStack(spacing: 10) {
+                Image(systemName: symbol).foregroundStyle(color).frame(width: 22).accessibilityHidden(true)
                 Text(title)
                 Spacer()
                 Text(format(value.wrappedValue)).foregroundStyle(.secondary).monospacedDigit()
             }
             Slider(value: value, in: range)
+                .tint(color)
                 .accessibilityLabel(title)
                 .accessibilityValue(format(value.wrappedValue))
         }
