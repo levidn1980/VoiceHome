@@ -1,10 +1,13 @@
 import SwiftUI
 
-// MARK: - Theme (teal + amber: our own look, not a copy of other apps)
+// MARK: - Theme (blue + violet + warm orange, taken from the rainbow house icon)
 
 extension Color {
-    static let brand = Color(red: 0.05, green: 0.58, blue: 0.53)      // teal
-    static let accentWarm = Color(red: 0.96, green: 0.62, blue: 0.04) // amber "play"
+    static let brand = Color(red: 0.15, green: 0.42, blue: 0.98)       // icon blue
+    static let brandViolet = Color(red: 0.56, green: 0.30, blue: 0.95) // icon violet
+    static let accentWarm = Color(red: 1.00, green: 0.58, blue: 0.05)  // icon roof orange "play"
+    static let brandGradient = LinearGradient(colors: [.brand, .brandViolet],
+                                              startPoint: .leading, endPoint: .trailing)
     static let screenBackground = Color(.systemGroupedBackground)
     static let cardBackground = Color(.secondarySystemGroupedBackground)
 }
@@ -334,7 +337,7 @@ struct SpeakingBar: View {
         .foregroundStyle(.white)
         .padding(.horizontal, 16)
         .padding(.vertical, 10)
-        .background(Color.brand.gradient)
+        .background(Color.brandGradient)
         .transition(.move(edge: .top).combined(with: .opacity))
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(.updatesFrequently)
