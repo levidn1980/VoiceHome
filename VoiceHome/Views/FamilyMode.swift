@@ -16,7 +16,7 @@ struct FamilyRemoteView: View {
                                        message: "Mở khoá và chọn nút trong Cài đặt → Family mode.")
                     }
                     LazyVGrid(columns: twoColumns, spacing: 14) {
-                        ForEach(model.familyButtons) { button in
+                        ForEach(Array(model.familyButtons.enumerated()), id: \.element.id) { index, button in
                             Button {
                                 if let r = button.routine {
                                     speech.run(r, settings: model.settings)
@@ -27,7 +27,7 @@ struct FamilyRemoteView: View {
                                 VStack(spacing: 14) {
                                     Image(systemName: button.symbol)
                                         .font(.system(size: 44, weight: .semibold))
-                                        .foregroundStyle(button.routine == nil ? Color.brand : Color.accentWarm)
+                                        .foregroundStyle(Palette.color(at: index))
                                         .accessibilityHidden(true)
                                     Text(button.label)
                                         .font(.title2.bold())
@@ -37,6 +37,7 @@ struct FamilyRemoteView: View {
                                 }
                                 .padding(12)
                                 .frame(maxWidth: .infinity, minHeight: 170)
+                                .background(Palette.color(at: index).opacity(0.10))
                                 .card()
                             }
                             .buttonStyle(.plain)

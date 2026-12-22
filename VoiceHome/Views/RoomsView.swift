@@ -45,7 +45,7 @@ private struct RoomCard: View {
                 withAnimation(.easeInOut(duration: 0.2)) { expanded.toggle() }
             } label: {
                 HStack(spacing: 14) {
-                    IconBadge(symbol: "door.left.hand.closed", color: .teal, size: 42)
+                    IconBadge(symbol: "door.left.hand.closed", color: Palette.color(for: room.name), size: 42)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(room.name).font(.headline).foregroundStyle(.primary)
                         Text(room.devices.isEmpty ? "No devices" : room.devices.joined(separator: " · "))

@@ -33,11 +33,11 @@ struct RemoteView: View {
                 .accessibilityLabel("Edit quick buttons")
             }
             LazyVGrid(columns: model.settings.largeText ? twoColumns : threeColumns, spacing: 10) {
-                ForEach(model.quickCommands) { quick in
+                ForEach(Array(model.quickCommands.enumerated()), id: \.element.id) { index, quick in
                     Button {
                         speech.speak(quick.phrase, settings: model.settings)
                     } label: {
-                        Tile(symbol: quick.symbol, title: quick.title)
+                        Tile(symbol: quick.symbol, title: quick.title, color: Palette.color(at: index))
                     }
                     .buttonStyle(.plain)
                     .accessibilityHint("Says: \(quick.phrase)")

@@ -8,8 +8,42 @@ extension Color {
     static let accentWarm = Color(red: 1.00, green: 0.58, blue: 0.05)  // icon roof orange "play"
     static let brandGradient = LinearGradient(colors: [.brand, .brandViolet],
                                               startPoint: .leading, endPoint: .trailing)
+    /// Rainbow like the icon: orange roof → pink → violet → blue body.
+    static let rainbowGradient = LinearGradient(
+        colors: [Color(red: 1.00, green: 0.55, blue: 0.05), Color(red: 0.95, green: 0.25, blue: 0.55),
+                 .brandViolet, .brand],
+        startPoint: .leading, endPoint: .trailing)
     static let screenBackground = Color(.systemGroupedBackground)
     static let cardBackground = Color(.secondarySystemGroupedBackground)
+}
+
+/// The icon's colours, used to give buttons, routines and rooms their own colour.
+enum Palette {
+    static let orange = Color(red: 1.00, green: 0.55, blue: 0.05)
+    static let purple = Color(red: 0.56, green: 0.30, blue: 0.95)
+    static let yellow = Color(red: 0.95, green: 0.70, blue: 0.00)
+    static let blue = Color.brand
+    static let pink = Color(red: 0.95, green: 0.25, blue: 0.55)
+    static let green = Color(red: 0.13, green: 0.68, blue: 0.35)
+
+    static let all: [Color] = [orange, purple, yellow, blue, pink, green]
+
+    static func color(at index: Int) -> Color { all[((index % all.count) + all.count) % all.count] }
+
+    /// Same text → same colour, on every launch.
+    static func color(for key: String) -> Color {
+        color(at: key.unicodeScalars.reduce(7) { ($0 &* 31 &+ Int($1.value)) & 0xFFFF })
+    }
+
+    /// A fitting colour for a routine, picked from its symbol.
+    static func color(forSymbol symbol: String) -> Color {
+        if symbol.contains("moon") { return purple }
+        if symbol.contains("sun") { return yellow }
+        if symbol.contains("tv") || symbol.contains("film") || symbol.contains("popcorn") { return pink }
+        if symbol.contains("house") || symbol.contains("door") || symbol.contains("car") || symbol.contains("figure") { return blue }
+        if symbol.contains("fork") || symbol.contains("cup") { return orange }
+        return color(for: symbol)
+    }
 }
 
 struct CardModifier: ViewModifier {
@@ -278,7 +312,7 @@ struct RoutineCard: View {
             speech.run(routine, settings: model.settings)
         } label: {
             HStack(spacing: 12) {
-                IconBadge(symbol: routine.symbol, color: .accentWarm, size: 46)
+                IconBadge(symbol: routine.symbol, color: Palette.color(forSymbol: routine.symbol), size: 46)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(routine.name).font(.headline).foregroundStyle(.primary).lineLimit(1)
                     Text(oneSentence ? "One sentence · \(routine.steps.count) requests" : "\(routine.steps.count) steps")
@@ -289,7 +323,7 @@ struct RoutineCard: View {
                     .font(.headline)
                     .foregroundStyle(.white)
                     .frame(width: 36, height: 36)
-                    .background(Color.accentWarm, in: Circle())
+                    .background(Palette.color(forSymbol: routine.symbol), in: Circle())
                     .accessibilityHidden(true)
             }
             .padding(12)
@@ -337,7 +371,7 @@ struct SpeakingBar: View {
         .foregroundStyle(.white)
         .padding(.horizontal, 16)
         .padding(.vertical, 10)
-        .background(Color.brandGradient)
+        .background(Color.rainbowGradient)
         .transition(.move(edge: .top).combined(with: .opacity))
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(.updatesFrequently)

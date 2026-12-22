@@ -110,6 +110,11 @@ struct RootView: View {
             }
     }
 
+    /// Each tab has its own colour from the icon: Remote blue, Routines orange, Rooms purple, Settings pink.
+    private var tabColor: Color {
+        [Palette.blue, Palette.orange, Palette.purple, Palette.pink][min(max(selectedTab, 0), 3)]
+    }
+
     private var tabView: some View {
         TabView(selection: $selectedTab) {
             NavigationStack { RemoteView(selectedTab: $selectedTab) }
@@ -131,6 +136,7 @@ struct RootView: View {
                 .tabItem { Label("Settings", systemImage: "gearshape") }
                 .tag(3)
         }
+        .tint(tabColor)
     }
 
     private var typeSizes: ClosedRange<DynamicTypeSize> {
