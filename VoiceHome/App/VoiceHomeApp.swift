@@ -133,6 +133,7 @@ struct RootView: View {
                 .tag(2)
 
             NavigationStack { SettingsView() }
+                .safeAreaInset(edge: .bottom, spacing: 0) { BannerAdView() }
                 .tabItem { Label("Settings", systemImage: "gearshape") }
                 .tag(3)
         }
