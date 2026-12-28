@@ -26,19 +26,23 @@ enum AdConfig {
     static let banner = realBanner.isEmpty ? testBanner : realBanner
     #endif
 
-    /// A new session starts at launch, or when the app comes back after this long in the background.
-    static let sessionGap: TimeInterval = 30 * 60
-    /// Minimum time between two full-screen ads.
-    static let fullScreenGap: TimeInterval = 90
-    /// Commands the user must have run in a session before the interstitial may show.
-    static let actionsBeforeInterstitial = 2
+    /// A new session (with its app open ad) starts at launch, or when the app comes back
+    /// after this long in the background.
+    static let sessionGap: TimeInterval = 5 * 60
+    /// An interstitial is due this long after the last full-screen ad (or the session start).
+    static let interstitialEvery: TimeInterval = 90
+    /// After a command, wait this long so the smart speaker can answer before any ad.
+    static let speakerAnswerTime: TimeInterval = 6
 }
 
-/// Ad rules, per session:
-/// - 1 app open ad when a session starts (not on the very first launch, not in Family mode).
-/// - 1 interstitial at a natural break: a few seconds after a command or routine has finished
-///   and the speaker has had time to answer, never while the iPhone is speaking.
+/// Ad rules:
+/// - First launch: an app open ad right after the welcome guide (and the consent questions).
+/// - Every later session: an app open ad when the app opens.
+/// - Interstitial: due every 90 seconds after the last full-screen ad. It waits for a safe moment:
+///   never while the iPhone is speaking or the speaker is answering, never while the keyboard is up
+///   or another screen (editor, purchase screen) is open.
 /// - A banner at the bottom of the Remote, Routines and Rooms tabs.
+/// - No ads in Family mode or for subscribers.
 @MainActor
 final class AdsManager: NSObject, ObservableObject {
     static let shared = AdsManager()
@@ -57,9 +61,9 @@ final class AdsManager: NSObject, ObservableObject {
     private var sessionStartedAt: Date?
     private var backgroundedAt: Date?
     private var appOpenShownThisSession = false
-    private var interstitialShownThisSession = false
-    private var actionsThisSession = 0
-    private var pendingInterstitial: Task<Void, Never>?
+    private var lastSpeechEndedAt: Date?
+    private var keyboardVisible = false
+    private var ticker: Task<Void, Never>?
 
     /// Automatic screenshots and the first-launch guide run without ads.
     private var disabledForScreenshots: Bool { UserDefaults.standard.bool(forKey: "skipOnboarding") }
@@ -100,8 +104,31 @@ final class AdsManager: NSObject, ObservableObject {
         }
         canShowAds = true
 
+        watchKeyboard()
         await loadInterstitial()
         beginSession(model: model, coldStart: true)
+        startTicker()
+    }
+
+    private func watchKeyboard() {
+        let center = NotificationCenter.default
+        center.addObserver(forName: UIResponder.keyboardWillShowNotification, object: nil, queue: .main) { [weak self] _ in
+            Task { @MainActor in self?.keyboardVisible = true }
+        }
+        center.addObserver(forName: UIResponder.keyboardWillHideNotification, object: nil, queue: .main) { [weak self] _ in
+            Task { @MainActor in self?.keyboardVisible = false }
+        }
+    }
+
+    /// Checks every few seconds whether an interstitial is due and the moment is safe.
+    private func startTicker() {
+        ticker?.cancel()
+        ticker = Task { [weak self] in
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .seconds(5))
+                await self?.tick()
+            }
+        }
     }
 
     private func updateConsent() async {
@@ -141,13 +168,8 @@ final class AdsManager: NSObject, ObservableObject {
     private func beginSession(model: AppModel, coldStart: Bool) {
         sessionStartedAt = Date()
         appOpenShownThisSession = false
-        interstitialShownThisSession = false
-        actionsThisSession = 0
-        // Google recommends no app open ad on the very first launch.
-        guard launchCount > 1 || !coldStart else {
-            Task { await loadAppOpen() }
-            return
-        }
+        // Count the interstitial timer from the start of this session.
+        lastFullScreenAt = nil
         Task { await showAppOpen(model: model) }
     }
 
@@ -175,10 +197,11 @@ final class AdsManager: NSObject, ObservableObject {
         if !appOpenReady {
             // Wait a few seconds at most; a late ad would interrupt the user.
             let loading = Task { await loadAppOpen() }
-            let timeout = Task { try? await Task.sleep(for: .seconds(4)); loading.cancel() }
+            let timeout = Task { try? await Task.sleep(for: .seconds(6)); loading.cancel() }
             await loading.value
             timeout.cancel()
-            guard let start = sessionStartedAt, Date().timeIntervalSince(start) < 6 else { return }
+            // Too late: the user is already using the app, so skip it this time.
+            guard let start = sessionStartedAt, Date().timeIntervalSince(start) < 8 else { return }
         }
         guard appOpenReady, let ad = appOpenAd, !isShowingFullScreen,
               !SpeechService.shared.isSpeaking, adsAllowed(model) else { return }
@@ -203,31 +226,35 @@ final class AdsManager: NSObject, ObservableObject {
 
     /// Call when the iPhone has finished speaking a command or a whole routine.
     func speakingFinished(model: AppModel) {
-        guard canShowAds, adsAllowed(model) else { return }
-        actionsThisSession += 1
-        guard !interstitialShownThisSession, actionsThisSession >= AdConfig.actionsBeforeInterstitial else { return }
-        pendingInterstitial?.cancel()
-        pendingInterstitial = Task { [weak self] in
-            // Give the smart speaker time to answer first.
-            try? await Task.sleep(for: .seconds(6))
-            guard !Task.isCancelled else { return }
-            await self?.showInterstitial(model: model)
-        }
+        lastSpeechEndedAt = Date()
     }
 
-    /// Call when the user starts speaking again, so a waiting interstitial does not interrupt.
-    func speakingStarted() {
-        pendingInterstitial?.cancel()
-        pendingInterstitial = nil
+    /// Kept for the call site; the ticker already waits while the iPhone is speaking.
+    func speakingStarted() {}
+
+    /// True when an ad would not interrupt anything.
+    private var isSafeMoment: Bool {
+        guard UIApplication.shared.applicationState == .active,
+              !isShowingFullScreen,
+              !keyboardVisible,
+              !SpeechService.shared.isSpeaking else { return false }
+        if let ended = lastSpeechEndedAt, Date().timeIntervalSince(ended) < AdConfig.speakerAnswerTime { return false }
+        // Another screen (editor, purchase screen, consent form) is open on top: wait.
+        let scene = UIApplication.shared.connectedScenes
+            .compactMap { $0 as? UIWindowScene }
+            .first { $0.activationState == .foregroundActive }
+        if scene?.keyWindow?.rootViewController?.presentedViewController != nil { return false }
+        return true
     }
 
-    private func showInterstitial(model: AppModel) async {
+    private func tick() async {
+        let model = AppModel.shared
+        guard canShowAds, adsAllowed(model), let start = sessionStartedAt else { return }
+        let since = lastFullScreenAt ?? start
+        guard Date().timeIntervalSince(since) >= AdConfig.interstitialEvery else { return }
         if let t = interstitialLoadedAt, Date().timeIntervalSince(t) > 3600 { interstitial = nil }
         if interstitial == nil { await loadInterstitial(); return }
-        if let last = lastFullScreenAt, Date().timeIntervalSince(last) < AdConfig.fullScreenGap { return }
-        guard let ad = interstitial, !isShowingFullScreen, !SpeechService.shared.isSpeaking,
-              adsAllowed(model), UIApplication.shared.applicationState == .active else { return }
-        interstitialShownThisSession = true
+        guard isSafeMoment, let ad = interstitial else { return }
         isShowingFullScreen = true
         ad.present(from: Self.topViewController())
     }
