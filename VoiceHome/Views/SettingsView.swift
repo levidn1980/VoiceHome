@@ -6,11 +6,35 @@ import AVFoundation
 struct SettingsView: View {
     @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var speech: SpeechService
+    @EnvironmentObject private var store: Store
     @State private var confirmReset = false
     @State private var micDenied = false
+    @State private var showPaywall = false
 
     var body: some View {
         List {
+            Section {
+                Button { showPaywall = true } label: {
+                    HStack(spacing: 14) {
+                        Image(systemName: store.isPremium ? "checkmark.seal.fill" : "sparkles")
+                            .font(.title3.weight(.semibold))
+                            .foregroundStyle(.white)
+                            .frame(width: 40, height: 40)
+                            .background(Color.rainbowGradient, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                            .accessibilityHidden(true)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(store.isPremium ? "Ads removed" : "Remove Ads")
+                                .font(.headline).foregroundStyle(.primary)
+                            Text(store.isPremium ? "Thank you for your support" : "From \(store.products.first?.displayPrice ?? "$1.99") a month")
+                                .font(.subheadline).foregroundStyle(.secondary)
+                        }
+                        Spacer()
+                        Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
+                    }
+                }
+            }
+            .sheet(isPresented: $showPaywall) { PaywallView() }
+
             Section {
                 ForEach(AssistantKind.allCases) { kind in
                     Button {

@@ -71,6 +71,7 @@ final class AdsManager: NSObject, ObservableObject {
 
     private func adsAllowed(_ model: AppModel) -> Bool {
         !disabledForScreenshots && model.settings.onboardingDone && !model.settings.familyMode
+            && !Store.shared.isPremium
     }
 
     // MARK: Start-up
@@ -272,10 +273,12 @@ extension AdsManager: FullScreenContentDelegate {
 struct BannerAdView: View {
     @EnvironmentObject private var model: AppModel
     @ObservedObject private var ads = AdsManager.shared
+    @ObservedObject private var store = Store.shared
     @State private var loaded = false
+    @State private var showPaywall = false
 
     var body: some View {
-        if ads.canShowAds && !model.settings.familyMode {
+        if ads.canShowAds && !model.settings.familyMode && !store.isPremium {
             let size = largeAnchoredAdaptiveBanner(width: UIScreen.main.bounds.width)
             BannerContainer(adSize: size, loaded: $loaded)
                 .frame(width: size.size.width, height: size.size.height)
@@ -284,7 +287,23 @@ struct BannerAdView: View {
                 .opacity(loaded ? 1 : 0)
                 .clipped()
                 .background(loaded ? AnyShapeStyle(.bar) : AnyShapeStyle(.clear))
+                .overlay(alignment: .topTrailing) {
+                    if loaded {
+                        Button { showPaywall = true } label: {
+                            Label("Remove ads", systemImage: "xmark")
+                                .font(.caption2.weight(.semibold))
+                                .padding(.horizontal, 8).padding(.vertical, 4)
+                                .background(.regularMaterial, in: Capsule())
+                        }
+                        .buttonStyle(.plain)
+                        .offset(y: -26)
+                        .padding(.trailing, 8)
+                    }
+                }
                 .animation(.easeOut(duration: 0.2), value: loaded)
+                .sheet(isPresented: $showPaywall) {
+                    PaywallView().environmentObject(store)
+                }
         }
     }
 }

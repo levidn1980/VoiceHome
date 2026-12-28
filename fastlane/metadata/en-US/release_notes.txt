@@ -1,3 +1,2 @@
-New colorful app icon and a matching blue and violet look.
-Cleaner layout: no empty space where ads load.
+New: remove all ads with an optional subscription (Settings → Remove Ads).
 Improvements and fixes.

@@ -11,4 +11,6 @@ enum ExternalApps {
 enum AppLinks {
     static let privacy = URL(string: "https://levidn1980.github.io/VoiceHome/privacy.html")!
     static let support = URL(string: "https://levidn1980.github.io/VoiceHome/support.html")!
+    /// Apple's standard licence agreement (EULA), used as the Terms of Use for subscriptions.
+    static let terms = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!
 }
