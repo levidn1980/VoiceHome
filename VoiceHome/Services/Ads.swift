@@ -40,9 +40,9 @@ enum AdConfig {
 /// - Every later session: an app open ad when the app opens.
 /// - Interstitial: due every 90 seconds after the last full-screen ad. It waits for a safe moment:
 ///   never while the iPhone is speaking or the speaker is answering, never while the keyboard is up
-///   or another screen (editor, purchase screen) is open.
+///   or another screen (editor, settings sheet) is open.
 /// - A banner at the bottom of the Remote, Routines and Rooms tabs.
-/// - No ads in Family mode or for subscribers.
+/// - No ads in Family mode.
 @MainActor
 final class AdsManager: NSObject, ObservableObject {
     static let shared = AdsManager()
@@ -75,7 +75,6 @@ final class AdsManager: NSObject, ObservableObject {
 
     private func adsAllowed(_ model: AppModel) -> Bool {
         !disabledForScreenshots && model.settings.onboardingDone && !model.settings.familyMode
-            && !Store.shared.isPremium
     }
 
     // MARK: Start-up
@@ -239,7 +238,7 @@ final class AdsManager: NSObject, ObservableObject {
               !keyboardVisible,
               !SpeechService.shared.isSpeaking else { return false }
         if let ended = lastSpeechEndedAt, Date().timeIntervalSince(ended) < AdConfig.speakerAnswerTime { return false }
-        // Another screen (editor, purchase screen, consent form) is open on top: wait.
+        // Another screen (editor, consent form) is open on top: wait.
         let scene = UIApplication.shared.connectedScenes
             .compactMap { $0 as? UIWindowScene }
             .first { $0.activationState == .foregroundActive }
@@ -300,12 +299,10 @@ extension AdsManager: FullScreenContentDelegate {
 struct BannerAdView: View {
     @EnvironmentObject private var model: AppModel
     @ObservedObject private var ads = AdsManager.shared
-    @ObservedObject private var store = Store.shared
     @State private var loaded = false
-    @State private var showPaywall = false
 
     var body: some View {
-        if ads.canShowAds && !model.settings.familyMode && !store.isPremium {
+        if ads.canShowAds && !model.settings.familyMode {
             let size = largeAnchoredAdaptiveBanner(width: UIScreen.main.bounds.width)
             BannerContainer(adSize: size, loaded: $loaded)
                 .frame(width: size.size.width, height: size.size.height)
@@ -314,23 +311,7 @@ struct BannerAdView: View {
                 .opacity(loaded ? 1 : 0)
                 .clipped()
                 .background(loaded ? AnyShapeStyle(.bar) : AnyShapeStyle(.clear))
-                .overlay(alignment: .topTrailing) {
-                    if loaded {
-                        Button { showPaywall = true } label: {
-                            Label("Remove ads", systemImage: "xmark")
-                                .font(.caption2.weight(.semibold))
-                                .padding(.horizontal, 8).padding(.vertical, 4)
-                                .background(.regularMaterial, in: Capsule())
-                        }
-                        .buttonStyle(.plain)
-                        .offset(y: -26)
-                        .padding(.trailing, 8)
-                    }
-                }
                 .animation(.easeOut(duration: 0.2), value: loaded)
-                .sheet(isPresented: $showPaywall) {
-                    PaywallView().environmentObject(store)
-                }
         }
     }
 }

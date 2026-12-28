@@ -25,9 +25,3 @@ PRIVATE BY DESIGN
 No account needed. Your routines and settings stay on your iPhone. Free with ads; Family mode has no ads.
 
 Works with smart speakers that respond to a spoken wake word. Voice Home is an independent app and is not affiliated with Google LLC or Amazon.com, Inc.
-
-REMOVE ADS (OPTIONAL)
-Voice Home is free with ads. You can remove all ads with an auto-renewing subscription: 1 month, 6 months or 12 months. Payment is charged to your Apple ID at confirmation. The subscription renews automatically unless cancelled at least 24 hours before the end of the current period. Manage or cancel anytime in your App Store account settings.
-
-Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-Privacy Policy: https://levidn1980.github.io/VoiceHome/privacy.html

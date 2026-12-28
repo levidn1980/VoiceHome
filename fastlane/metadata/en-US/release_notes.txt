@@ -1,2 +1,2 @@
-New: remove all ads with an optional subscription (Settings → Remove Ads).
+Smoother ad timing that never interrupts your speaker.
 Improvements and fixes.

@@ -4,14 +4,12 @@ import SwiftUI
 struct VoiceHomeApp: App {
     @StateObject private var model = AppModel.shared
     @StateObject private var speech = SpeechService.shared
-    @StateObject private var store = Store.shared
 
     var body: some Scene {
         WindowGroup {
             RootView()
                 .environmentObject(model)
                 .environmentObject(speech)
-                .environmentObject(store)
                 .tint(Color.brand)
                 .onAppear {
                     let appModel = model
@@ -63,10 +61,7 @@ struct RootView: View {
         .task { await prepareScreenshotScene() }
         // Ads start once the welcome guide is closed (see Services/Ads.swift for the rules).
         .task(id: model.settings.onboardingDone) { await ads.startIfNeeded(model: model) }
-        .onChange(of: scenePhase) { _, phase in
-            ads.scenePhaseChanged(phase, model: model)
-            if phase == .active { Task { await Store.shared.refreshEntitlements() } }
-        }
+        .onChange(of: scenePhase) { _, phase in ads.scenePhaseChanged(phase, model: model) }
         .onChange(of: speech.isSpeaking) { _, speaking in
             if speaking { ads.speakingStarted() } else { ads.speakingFinished(model: model) }
         }
@@ -85,8 +80,6 @@ struct RootView: View {
             }
         case "voicelab":
             NavigationStack { VoiceLabView() }
-        case "paywall":
-            PaywallView()
         default:
             EmptyView()
         }
@@ -96,7 +89,7 @@ struct RootView: View {
         switch scene {
         case "family":
             model.settings.familyMode = true
-        case "editor", "voicelab", "paywall":
+        case "editor", "voicelab":
             showScene = true
         case "running":
             if let routine = sampleRoutine {
@@ -113,7 +106,6 @@ struct RootView: View {
                 sceneView
                     .environmentObject(model)
                     .environmentObject(speech)
-                    .environmentObject(Store.shared)
                     .tint(Color.brand)
             }
     }

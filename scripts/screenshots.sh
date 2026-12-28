@@ -57,7 +57,6 @@ shot 4-settings -startTab 3
 shot 5-running  -startTab 1 -screenshotScene running
 shot 6-editor   -startTab 1 -screenshotScene editor
 shot 7-voicelab -startTab 3 -screenshotScene voicelab
-shot 9-paywall   -startTab 3 -screenshotScene paywall
 # Family mode stays on after this launch, so it must be the last one.
 shot 8-family   -screenshotScene family
 
