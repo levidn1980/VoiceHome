@@ -30,7 +30,7 @@ enum AdConfig {
     /// after this long in the background.
     static let sessionGap: TimeInterval = 5 * 60
     /// An interstitial is due this long after the last full-screen ad (or the session start).
-    static let interstitialEvery: TimeInterval = 45
+    static let interstitialEvery: TimeInterval = 90
     /// After a command, wait this long so the smart speaker can answer before any ad.
     static let speakerAnswerTime: TimeInterval = 6
 }
@@ -38,7 +38,7 @@ enum AdConfig {
 /// Ad rules:
 /// - First launch: an app open ad right after the welcome guide (and the consent questions).
 /// - Every later session: an app open ad when the app opens.
-/// - Interstitial: due every 45 seconds after the last full-screen ad. It waits for a safe moment:
+/// - Interstitial: due every 90 seconds after the last full-screen ad. It waits for a safe moment:
 ///   never while the iPhone is speaking or the speaker is answering, never while the keyboard is up
 ///   or another screen (editor, settings sheet) is open.
 /// - A banner at the bottom of every tab (Remote, Routines, Rooms, Settings) and every screen opened
