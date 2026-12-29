@@ -1,2 +1,2 @@
-Smoother ad timing that never interrupts your speaker.
+New: Device setup guides. Step-by-step help for speakers, TV streamers, Wi-Fi, cameras, doorbells, locks, thermostats and more (Remote tab or Settings → Help).
 Improvements and fixes.

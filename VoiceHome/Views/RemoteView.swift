@@ -14,6 +14,23 @@ struct RemoteView: View {
         Screen(title: "Remote") {
             sayCard
 
+            NavigationLink { SetupGuidesView() } label: {
+                HStack(spacing: 14) {
+                    IconBadge(symbol: "shippingbox.fill", color: Palette.orange, size: 44)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("New device?").font(.headline).foregroundStyle(.primary)
+                        Text("Step-by-step setup for speakers, TV, Wi-Fi, cameras and more")
+                            .font(.subheadline).foregroundStyle(.secondary)
+                            .multilineTextAlignment(.leading)
+                    }
+                    Spacer()
+                    Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
+                }
+                .padding(14)
+                .card()
+            }
+            .buttonStyle(.plain)
+
             if !model.routines.isEmpty {
                 SectionHeader(title: "Routines") {
                     Button("All") { selectedTab = 1 }.font(.subheadline.bold())

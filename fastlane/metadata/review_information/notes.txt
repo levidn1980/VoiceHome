@@ -9,7 +9,7 @@ HOW TO TEST (no smart speaker needed)
 3. Settings > Family mode > turn on to see the large-button screen (no PIN is set by default).
 
 COMPETITOR ANALYSIS: HOW VOICE HOME IS DIFFERENT
-Most similar apps are either (a) speaker setup guides or (b) static lists of voice commands to read. Voice Home is neither. It contains no setup guide and no copied command catalog as its core content. Its purpose is to run the user's own requests and routines hands-free:
+Most similar apps are either (a) speaker setup guides or (b) static lists of voice commands to read. Voice Home is neither. Its core is running the user's own requests; it adds a short, original device-setup help section that links to Google's official pages. Its purpose is to run the user's own requests and routines hands-free:
 
 1. Multi-step routines: users build their own sequence (e.g. lights off, set alarm, play music) and the app speaks each step in order. Command-list apps speak one phrase at a time.
 2. Smart wait (optional, Settings > Speaking): with microphone permission, the app measures only the room's sound level on-device and waits until the speaker has finished answering before the next step. Nothing is recorded, stored or sent.

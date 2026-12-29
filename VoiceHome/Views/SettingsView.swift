@@ -81,6 +81,9 @@ struct SettingsView: View {
             }
 
             Section("Help") {
+                NavigationLink { SetupGuidesView() } label: {
+                    Label("Device setup guides", systemImage: "wrench.and.screwdriver.fill")
+                }
                 NavigationLink { HelpView() } label: {
                     Label("Help & tips", systemImage: "questionmark.circle")
                 }
