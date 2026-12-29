@@ -3,16 +3,21 @@ Thank you for reviewing Voice Home.
 WHAT IT IS
 Voice Home is a voice remote and routine player for smart speakers. When the user taps a button, a routine, a Home Screen widget or asks Siri, the iPhone speaks the wake word and the request out loud (AVSpeechSynthesizer). A smart speaker nearby hears it and responds. The app does not pair with, sign in to, or control any device or account directly.
 
+WHAT'S NEW IN 1.3.1
+- Device setup help: Remote tab > "New device?" (or Settings > Help > Device setup guides). The user picks a device and sees one illustration and one short line per step, with a link to Google's official page at the end. Text is our own short summary; illustrations use SF Symbols.
+- New colours taken from the app icon.
+
 HOW TO TEST (no smart speaker needed)
 1. Turn the volume up. Remote tab > Quick buttons > "Lights On". You will hear the wake word and "turn on the lights". The bar at the top shows the text and has a Stop button.
 2. Routines tab > "Good Night" > play. Three requests are spoken in order with a pause between them.
 3. Settings > Family mode > turn on to see the large-button screen (no PIN is set by default).
+4. Remote tab > "New device?" > "Smart speaker" > tap Next through the steps.
 
 COMPETITOR ANALYSIS: HOW VOICE HOME IS DIFFERENT
-Most similar apps are either (a) speaker setup guides or (b) static lists of voice commands to read. Voice Home is neither. Its core is running the user's own requests; it adds a short, original device-setup help section that links to Google's official pages. Its purpose is to run the user's own requests and routines hands-free:
+Most similar apps are either (a) speaker setup guides or (b) static lists of voice commands to read. Voice Home is neither. Its core is running the user's own requests and routines hands-free; the setup help is a small extra that links to Google's official pages:
 
 1. Multi-step routines: users build their own sequence (e.g. lights off, set alarm, play music) and the app speaks each step in order. Command-list apps speak one phrase at a time.
-2. Smart wait (optional, Settings > Speaking): with microphone permission, the app measures only the room's sound level on-device and waits until the speaker has finished answering before the next step. Nothing is recorded, stored or sent.
+2. Smart wait (optional, Settings > Speaking): with microphone permission, the app measures only the room's sound level on-device and waits until the speaker has finished answering before the next step. Nothing is recorded.
 3. One-sentence mode for newer AI assistants: a routine can be combined into one natural sentence, with a one-tap step-by-step fallback.
 4. System integration: App Intents and App Shortcuts ("Run Good Night in Voice Home" from Siri or Shortcuts), a configurable Home Screen widget (small, medium, large), and a Live Activity with a Stop button while a routine runs.
 5. Family mode: a locked screen of large buttons for elderly relatives and children, with labels in the family's own language (e.g. Vietnamese) while the speaker still hears the command it understands, plus an optional PIN.

@@ -1,2 +1,3 @@
-New: Device setup guides. Pick your device, then follow one picture and one short line per step. Speakers, displays, TV streamers, Wi-Fi, cameras, doorbells, locks, thermostats and more (Remote tab or Settings → Help).
+New: Device setup help. Pick your device, then follow one picture and one short line per step (Remote tab or Settings → Help).
+Fresh colours to match the app icon.
 Improvements and fixes.
