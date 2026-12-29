@@ -27,8 +27,8 @@ Most similar apps are either (a) speaker setup guides or (b) static lists of voi
 In short, other apps tell users what to say; Voice Home says it for them. All assets are original.
 
 TECHNICAL NOTES
-- Background audio is used only so a routine that is already running keeps speaking if the screen locks. It stops when the routine ends.
-- Microphone is optional and used only for Smart wait level metering. No audio is recorded or transmitted.
+- Background audio only keeps a running routine speaking if the screen locks.
+- Microphone is optional, only for Smart wait level metering. No audio is recorded.
 
 PRIVACY
 No account and no analytics of our own. Commands, routines and settings stay on the device.
