@@ -80,7 +80,7 @@ def fit_font(d, text, path, size, max_w):
 
 def head_size(d):
     """One size for every slide: the largest at which the longest headline still fits."""
-    return min(fit_font(d, h, FONT_HEAD, 240, W - 90).size for _, _, h, _ in SLIDES)
+    return min(fit_font(d, h.upper(), FONT_HEAD, 240, W - 90).size for _, _, h, _ in SLIDES)
 
 
 def slide(src, head, sub, index):
@@ -88,7 +88,7 @@ def slide(src, head, sub, index):
     img = background(index)
     d = ImageDraw.Draw(img)
     font = ImageFont.truetype(FONT_HEAD, head_size(d))
-    y = center_text(d, head, font, 150, (255, 255, 255), 10)
+    y = center_text(d, head.upper(), font, 220, (255, 255, 255), 10)   # headlines in capitals
 
     shot = Image.open(src).convert("RGB")
     sw = 900
