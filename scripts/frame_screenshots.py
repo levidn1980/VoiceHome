@@ -17,13 +17,13 @@ W, H = 1320, 2868
 
 # (raw file, output name, headline, subline). The first three show what makes the app different.
 SLIDES = [
-    ("5-running.png", "1-routines-run", "Whole routines,\none tap", "Every step spoken in order. Smart\nwait lets your speaker answer first."),
-    ("6-editor.png", "2-build-routine", "Build routines\nyour way", "Add steps, set the pause, or send\nit as one natural sentence."),
-    ("8-family.png", "3-family-mode", "Big buttons for\nthe whole family", "Labels in your own language.\nOptional PIN lock."),
-    ("9-setup.png", "4-setup-guides", "New device?\nSet it up easily", "Pick your device. One picture\nand one short line per step."),
-    ("1-remote.png", "5-quick-commands", "Quick commands,\nno shouting", "Lights, music and timers,\nready at your fingertips."),
-    ("3-rooms.png", "6-rooms", "Commands that\nknow your rooms", "Built from your own room\nand device names."),
-    ("7-voicelab.png", "7-voice-lab", "Tune the voice your\nspeaker hears best", "Voice, speed, pitch and the\npause after the wake word."),
+    ("5-running.png", "1-routines-run", "Whole\nroutines,\none tap", "Every step spoken in order. Smart\nwait lets your speaker answer first."),
+    ("6-editor.png", "2-build-routine", "Build\nroutines\nyour way", "Add steps, set the pause, or send\nit as one natural sentence."),
+    ("8-family.png", "3-family-mode", "Big buttons\nfor the whole\nfamily", "Labels in your own language.\nOptional PIN lock."),
+    ("9-setup.png", "4-setup-guides", "New device?\nSet it up\neasily", "Pick your device. One picture\nand one short line per step."),
+    ("1-remote.png", "5-quick-commands", "Quick\ncommands,\nno shouting", "Lights, music and timers,\nready at your fingertips."),
+    ("3-rooms.png", "6-rooms", "Commands\nthat know\nyour rooms", "Built from your own room\nand device names."),
+    ("7-voicelab.png", "7-voice-lab", "Tune the voice\nyour speaker\nhears best", "Voice, speed, pitch and the\npause after the wake word."),
 ]
 
 
@@ -71,18 +71,24 @@ def center_text(d, text, font, y, fill, spacing):
 def fit_font(d, text, path, size, max_w):
     while size > 40:
         f = ImageFont.truetype(path, size)
-        box = d.multiline_textbbox((0, 0), text, font=f, spacing=18, align="center")
+        box = d.multiline_textbbox((0, 0), text, font=f, spacing=10, align="center")
         if box[2] - box[0] <= max_w:
             return f
         size -= 4
     return ImageFont.truetype(path, size)
 
 
+def head_size(d):
+    """One size for every slide: the largest at which the longest headline still fits."""
+    return min(fit_font(d, h, FONT_HEAD, 240, W - 90).size for _, _, h, _ in SLIDES)
+
+
 def slide(src, head, sub, index):
+    # Subheadlines are no longer drawn: big headline + phone only.
     img = background(index)
     d = ImageDraw.Draw(img)
-    y = center_text(d, head, fit_font(d, head, FONT_HEAD, 112, W - 120), 190, (255, 255, 255), 18)
-    center_text(d, sub, fit_font(d, sub, FONT_SUB, 54, W - 140), y + 56, (255, 244, 214), 16)
+    font = ImageFont.truetype(FONT_HEAD, head_size(d))
+    y = center_text(d, head, font, 150, (255, 255, 255), 10)
 
     shot = Image.open(src).convert("RGB")
     sw = 900
@@ -90,7 +96,7 @@ def slide(src, head, sub, index):
     shot = shot.resize((sw, sh), Image.LANCZOS)
     bez = 28
     pw, ph = sw + 2 * bez, sh + 2 * bez
-    px, py = (W - pw) // 2, 760
+    px, py = (W - pw) // 2, 940   # same height on every slide, lower so the headline has room
 
     sm = Image.new("L", (W // 4, H // 4), 0)
     ImageDraw.Draw(sm).rounded_rectangle([px // 4, (py + 40) // 4, (px + pw) // 4, (py + ph + 40) // 4], 38, fill=150)
