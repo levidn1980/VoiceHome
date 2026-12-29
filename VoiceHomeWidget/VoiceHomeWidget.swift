@@ -7,8 +7,8 @@ import ActivityKit
 // plus the Live Activity shown while a routine runs.
 // Shared/ (models, entities, activity attributes) is compiled into this extension too.
 
-private let brand = Color(red: 0.15, green: 0.42, blue: 0.98)
-private let amber = Color(red: 1.00, green: 0.58, blue: 0.05)
+private let brand = Color(red: 0.00, green: 0.50, blue: 1.00)
+private let amber = Color(red: 1.00, green: 0.55, blue: 0.00)
 
 // MARK: - Configurable buttons widget
 
@@ -118,7 +118,7 @@ struct ButtonsWidget: Widget {
         AppIntentConfiguration(kind: "VoiceHomeButtons", intent: ButtonsConfigIntent.self, provider: ButtonsProvider()) { entry in
             ButtonsWidgetView(entry: entry)
                 .containerBackground(for: .widget) {
-                    LinearGradient(colors: [brand, Color(red: 0.56, green: 0.30, blue: 0.95)],
+                    LinearGradient(colors: [brand, Color(red: 0.50, green: 0.30, blue: 0.98)],
                                    startPoint: .topLeading, endPoint: .bottomTrailing)
                 }
         }

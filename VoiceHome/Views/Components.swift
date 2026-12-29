@@ -1,32 +1,35 @@
 import SwiftUI
 
-// MARK: - Theme (blue + violet + warm orange, taken from the rainbow house icon)
+// MARK: - Theme (colours sampled from the rainbow house app icon)
 
 extension Color {
-    static let brand = Color(red: 0.15, green: 0.42, blue: 0.98)       // icon blue
-    static let brandViolet = Color(red: 0.56, green: 0.30, blue: 0.95) // icon violet
-    static let accentWarm = Color(red: 1.00, green: 0.58, blue: 0.05)  // icon roof orange "play"
+    /// The icon's sky blue (right side of the house).
+    static let brand = Color(red: 0.00, green: 0.50, blue: 1.00)        // #0080FF
+    static let brandViolet = Color(red: 0.50, green: 0.30, blue: 0.98)  // #7F4DFA
+    static let accentWarm = Color(red: 1.00, green: 0.55, blue: 0.00)   // roof orange
     static let brandGradient = LinearGradient(colors: [.brand, .brandViolet],
                                               startPoint: .leading, endPoint: .trailing)
-    /// Rainbow like the icon: orange roof → pink → violet → blue body.
+    /// The icon's roof, left to right: yellow → orange → red → pink → violet → blue.
     static let rainbowGradient = LinearGradient(
-        colors: [Color(red: 1.00, green: 0.55, blue: 0.05), Color(red: 0.95, green: 0.25, blue: 0.55),
-                 .brandViolet, .brand],
+        colors: [Palette.yellow, Palette.orange, Palette.red, Palette.pink, Palette.purple, Palette.blue],
         startPoint: .leading, endPoint: .trailing)
     static let screenBackground = Color(.systemGroupedBackground)
     static let cardBackground = Color(.secondarySystemGroupedBackground)
 }
 
 /// The icon's colours, used to give buttons, routines and rooms their own colour.
+/// Slightly deeper than the icon itself so white text and symbols stay readable.
 enum Palette {
-    static let orange = Color(red: 1.00, green: 0.55, blue: 0.05)
-    static let purple = Color(red: 0.56, green: 0.30, blue: 0.95)
-    static let yellow = Color(red: 0.95, green: 0.70, blue: 0.00)
-    static let blue = Color.brand
-    static let pink = Color(red: 0.95, green: 0.25, blue: 0.55)
-    static let green = Color(red: 0.13, green: 0.68, blue: 0.35)
+    static let red = Color(red: 0.96, green: 0.15, blue: 0.16)     // roof top / chimney
+    static let orange = Color(red: 1.00, green: 0.55, blue: 0.00)  // roof
+    static let yellow = Color(red: 0.96, green: 0.72, blue: 0.00)  // roof left
+    static let green = Color(red: 0.10, green: 0.75, blue: 0.25)   // wall left
+    static let blue = Color.brand                                  // wall right
+    static let purple = Color(red: 0.50, green: 0.30, blue: 0.98)  // roof right
+    static let pink = Color(red: 0.93, green: 0.15, blue: 0.56)    // roof right
 
-    static let all: [Color] = [orange, purple, yellow, blue, pink, green]
+    /// Spread so neighbours never share a colour.
+    static let all: [Color] = [orange, purple, green, blue, pink, yellow, red]
 
     static func color(at index: Int) -> Color { all[((index % all.count) + all.count) % all.count] }
 

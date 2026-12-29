@@ -20,10 +20,10 @@ SLIDES = [
     ("5-running.png", "1-routines-run", "Whole routines,\none tap", "Every step spoken in order. Smart\nwait lets your speaker answer first."),
     ("6-editor.png", "2-build-routine", "Build routines\nyour way", "Add steps, set the pause, or send\nit as one natural sentence."),
     ("8-family.png", "3-family-mode", "Big buttons for\nthe whole family", "Labels in your own language.\nOptional PIN lock."),
-    ("1-remote.png", "4-quick-commands", "Quick commands,\nno shouting", "Lights, music and timers,\nready at your fingertips."),
-    ("3-rooms.png", "5-rooms", "Commands that\nknow your rooms", "Built from your own room\nand device names."),
-    ("7-voicelab.png", "6-voice-lab", "Tune the voice your\nspeaker hears best", "Voice, speed, pitch and the\npause after the wake word."),
-    ("0-welcome.png", "7-private", "Private\nby design", "No account needed. Your routines\nstay on your iPhone."),
+    ("9-setup.png", "4-setup-guides", "New device?\nSet it up easily", "Pick your device. One picture\nand one short line per step."),
+    ("1-remote.png", "5-quick-commands", "Quick commands,\nno shouting", "Lights, music and timers,\nready at your fingertips."),
+    ("3-rooms.png", "6-rooms", "Commands that\nknow your rooms", "Built from your own room\nand device names."),
+    ("7-voicelab.png", "7-voice-lab", "Tune the voice your\nspeaker hears best", "Voice, speed, pitch and the\npause after the wake word."),
 ]
 
 
@@ -36,14 +36,14 @@ def rounded_mask(size, r, ss=4):
 
 # One colour per slide, in rainbow order like the app icon (red roof → violet).
 # (top colour, bottom colour) of each background gradient; all dark enough for white text.
-PALETTE = [
-    ((228, 56, 50), (150, 22, 58)),    # 1 red
-    ((226, 108, 24), (168, 48, 26)),   # 2 orange
-    ((28, 160, 78), (8, 96, 72)),      # 3 green
-    ((0, 146, 168), (0, 84, 120)),     # 4 teal
-    ((30, 116, 236), (18, 56, 168)),   # 5 blue
-    ((92, 78, 226), (48, 36, 150)),    # 6 indigo
-    ((168, 58, 206), (98, 28, 140)),   # 7 violet
+PALETTE = [  # the app icon's rainbow, deepened so white headlines stay readable
+    ((240, 48, 40), (160, 14, 40)),    # 1 red (roof top, chimney)
+    ((255, 132, 0), (196, 64, 0)),     # 2 orange (roof)
+    ((232, 168, 0), (176, 98, 0)),     # 3 gold (roof left)
+    ((24, 184, 64), (6, 112, 60)),     # 4 green (wall left)
+    ((0, 128, 255), (0, 66, 190)),     # 5 blue (wall right)
+    ((128, 77, 250), (66, 34, 170)),   # 6 violet (roof right)
+    ((237, 37, 143), (150, 14, 96)),   # 7 pink (roof right)
 ]
 GLOW = (255, 214, 70)  # warm yellow, like the icon's left roof
 

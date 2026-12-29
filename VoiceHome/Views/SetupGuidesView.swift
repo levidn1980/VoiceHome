@@ -109,9 +109,11 @@ struct SetupWizardView: View {
     let steps: [SetupStep]
     let color: Color
     let device: SetupDevice?
+    var startPage = 0
 
     @Environment(\.dismiss) private var dismiss
     @State private var page = 0
+    @State private var didStart = false
 
     private var pageCount: Int { steps.count + 1 }   // last page = "Done"
     private var isDone: Bool { page >= steps.count }
@@ -164,6 +166,9 @@ struct SetupWizardView: View {
         .background(Color.screenBackground)
         .navigationTitle(title)
         .navigationBarTitleDisplayMode(.inline)
+        .onAppear {
+            if !didStart { didStart = true; page = min(startPage, steps.count) }
+        }
     }
 }
 

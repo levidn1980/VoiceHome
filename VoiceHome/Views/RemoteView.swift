@@ -137,7 +137,7 @@ struct RemoteView: View {
                         .font(.title3)
                         .foregroundStyle(.white)
                         .frame(width: 50, height: 50)
-                        .background(Color.brand, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                        .background(Color.rainbowGradient, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                 }
                 .accessibilityLabel("Speak")
                 .disabled(typed.trimmingCharacters(in: .whitespaces).isEmpty)
@@ -147,6 +147,10 @@ struct RemoteView: View {
                 .foregroundStyle(.secondary)
         }
         .padding(16)
+        .padding(.top, 4)
+        .overlay(alignment: .top) {
+            Rectangle().fill(Color.rainbowGradient).frame(height: 5)   // the icon's rainbow roof
+        }
         .card()
     }
 

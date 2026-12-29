@@ -47,50 +47,50 @@ enum CommandCatalog {
     static let deviceSuggestions = ["lights", "lamp", "TV", "speaker", "fan", "air conditioner", "plug", "blinds"]
 
     static let categories: [CommandCategory] = [
-        CommandCategory(id: "lights", title: "Lights", symbol: "lightbulb.fill", color: .yellow, commands: [
+        CommandCategory(id: "lights", title: "Lights", symbol: "lightbulb.fill", color: Palette.yellow, commands: [
             "Turn on the lights", "Turn off all the lights", "Dim the lights to 30 percent",
             "Make the lights brighter", "Make the lights warm white", "Turn the lights blue",
             "Turn off the lights in 10 minutes", "Are any lights still on?",
         ]),
-        CommandCategory(id: "climate", title: "Climate", symbol: "thermometer.medium", color: .orange, commands: [
+        CommandCategory(id: "climate", title: "Climate", symbol: "thermometer.medium", color: Palette.orange, commands: [
             "What's the temperature inside?", "Set the thermostat to 24 degrees",
             "Make it 2 degrees warmer", "Make it 2 degrees cooler", "Turn on the fan",
             "Turn off the air conditioner", "Is it humid in here?",
         ]),
-        CommandCategory(id: "music", title: "Music & Audio", symbol: "music.note", color: .pink, commands: [
+        CommandCategory(id: "music", title: "Music & Audio", symbol: "music.note", color: Palette.pink, commands: [
             "Play some relaxing music", "Play jazz", "Play my favourite playlist", "Skip this song",
             "Go back to the previous song", "What song is this?", "Play white noise",
             "Play rain sounds for one hour", "Turn it up", "Turn it down", "Pause", "Resume",
         ]),
-        CommandCategory(id: "tv", title: "TV & Video", symbol: "tv.fill", color: .indigo, commands: [
+        CommandCategory(id: "tv", title: "TV & Video", symbol: "tv.fill", color: Palette.purple, commands: [
             "Turn on the TV", "Turn off the TV", "Pause the TV", "Resume on the TV",
             "Play YouTube on the TV", "Turn on subtitles", "Skip forward 30 seconds", "Mute the TV",
         ]),
-        CommandCategory(id: "timers", title: "Timers & Alarms", symbol: "timer", color: .red, commands: [
+        CommandCategory(id: "timers", title: "Timers & Alarms", symbol: "timer", color: Palette.red, commands: [
             "Set a timer for 10 minutes", "Set a pasta timer for 9 minutes", "How much time is left?",
             "Cancel the timer", "Wake me up at 6 AM", "Set an alarm for 7 AM every weekday",
             "What alarms do I have?", "Snooze for 10 minutes", "Cancel my alarm",
         ]),
-        CommandCategory(id: "info", title: "Weather & Info", symbol: "cloud.sun.fill", color: .cyan, commands: [
+        CommandCategory(id: "info", title: "Weather & Info", symbol: "cloud.sun.fill", color: Palette.blue, commands: [
             "What's the weather like today?", "Will it rain tomorrow?", "Do I need an umbrella?",
             "What's the weather this weekend?", "What time is it?", "What's the news?",
             "How's the traffic to work?", "How many grams in a cup of flour?",
         ]),
-        CommandCategory(id: "plans", title: "Calendar & Lists", symbol: "calendar", color: .green, commands: [
+        CommandCategory(id: "plans", title: "Calendar & Lists", symbol: "calendar", color: Palette.green, commands: [
             "What's on my calendar today?", "What's my next event?", "Add milk to my shopping list",
             "What's on my shopping list?", "Remind me to take my medicine at 8 PM",
             "Remind me to call Mom tomorrow at 9 AM", "What are my reminders?",
         ]),
-        CommandCategory(id: "family", title: "Family & Calls", symbol: "person.2.fill", color: .teal, commands: [
+        CommandCategory(id: "family", title: "Family & Calls", symbol: "person.2.fill", color: Palette.pink, commands: [
             "Broadcast dinner is ready", "Broadcast time to wake up", "Call Mom",
             "Find my phone", "Tell me a bedtime story", "Tell me a joke",
             "Play a game for kids", "How do you say thank you in Vietnamese?",
         ]),
-        CommandCategory(id: "security", title: "Doors & Cameras", symbol: "lock.fill", color: .gray, commands: [
+        CommandCategory(id: "security", title: "Doors & Cameras", symbol: "lock.fill", color: Palette.red, commands: [
             "Lock the front door", "Is the front door locked?", "Show the front door camera",
             "Show the backyard camera on the TV", "Who was at the door?",
         ]),
-        CommandCategory(id: "gemini", title: "Speak Naturally", symbol: "sparkles", color: .purple, commands: [
+        CommandCategory(id: "gemini", title: "Speak Naturally", symbol: "sparkles", color: Palette.purple, commands: [
             "Turn off all the lights except the bedroom",
             "Dim the lights and set the temperature to 24 degrees",
             "It's a bit cold in here, warm it up a little",

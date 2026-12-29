@@ -80,6 +80,13 @@ struct RootView: View {
             }
         case "voicelab":
             NavigationStack { VoiceLabView() }
+        case "setup":
+            if let device = SetupGuides.devices.first {
+                NavigationStack {
+                    SetupWizardView(title: device.name, steps: device.steps,
+                                    color: Palette.color(at: 0), device: device, startPage: 3)
+                }
+            }
         default:
             EmptyView()
         }
@@ -89,7 +96,7 @@ struct RootView: View {
         switch scene {
         case "family":
             model.settings.familyMode = true
-        case "editor", "voicelab":
+        case "editor", "voicelab", "setup":
             showScene = true
         case "running":
             if let routine = sampleRoutine {
@@ -110,9 +117,9 @@ struct RootView: View {
             }
     }
 
-    /// Each tab has its own colour from the icon: Remote blue, Routines orange, Rooms purple, Settings pink.
+    /// Each tab has its own colour from the icon: Remote blue, Routines orange, Rooms green, Settings pink.
     private var tabColor: Color {
-        [Palette.blue, Palette.orange, Palette.purple, Palette.pink][min(max(selectedTab, 0), 3)]
+        [Palette.blue, Palette.orange, Palette.green, Palette.pink][min(max(selectedTab, 0), 3)]
     }
 
     private var tabView: some View {
