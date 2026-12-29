@@ -41,7 +41,7 @@ struct SetupGuidesView: View {
                             .background(Color.white.opacity(0.18), in: RoundedRectangle(cornerRadius: 13, style: .continuous))
                         VStack(alignment: .leading, spacing: 2) {
                             Text("Before you start").font(.headline)
-                            Text("5 quick checks · 1 minute").font(.subheadline).opacity(0.9)
+                            Text("Quick checks on your iPhone").font(.subheadline).opacity(0.9)
                         }
                         Spacer()
                         Image(systemName: "chevron.right").font(.headline)
@@ -92,9 +92,6 @@ private struct DeviceTile: View {
                 .multilineTextAlignment(.center)
                 .lineLimit(2, reservesSpace: true)
                 .foregroundStyle(.primary)
-            Text("\(device.steps.count) steps")
-                .font(.caption)
-                .foregroundStyle(.secondary)
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 16)
@@ -224,12 +221,6 @@ private struct StepPage: View {
             VStack(spacing: 22) {
                 Spacer(minLength: 8)
                 StepIllustration(symbol: step.symbol, badge: step.badge, color: color, active: active)
-                Text("Step \(number) of \(total)")
-                    .font(.subheadline.weight(.bold))
-                    .foregroundStyle(color)
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 6)
-                    .background(color.opacity(0.14), in: Capsule())
                 Text(step.title)
                     .font(.title.bold())
                     .multilineTextAlignment(.center)
