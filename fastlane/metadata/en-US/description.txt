@@ -19,7 +19,7 @@ VOICE LAB
 Choose the voice, speed, pitch and volume your speaker understands best.
 
 NEW DEVICE? SETUP GUIDES
-Simple step-by-step help for setting up smart speakers and displays, TV streamers, mesh Wi-Fi, cameras, doorbells, locks, thermostats and smoke alarms, with links to the official guides.
+Pick the device you just bought and follow one picture and one short line per step. Covers smart speakers and displays, TV streamers, mesh Wi-Fi, cameras, doorbells, locks, thermostats and smoke alarms, with links to the official guides.
 
 PLUS
 Quick buttons, ideas in 10 groups, favorites, your own commands, a command builder, history and suggestions, large text, dark mode and VoiceOver support.

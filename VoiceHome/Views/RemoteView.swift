@@ -19,7 +19,7 @@ struct RemoteView: View {
                     IconBadge(symbol: "shippingbox.fill", color: Palette.orange, size: 44)
                     VStack(alignment: .leading, spacing: 2) {
                         Text("New device?").font(.headline).foregroundStyle(.primary)
-                        Text("Step-by-step setup for speakers, TV, Wi-Fi, cameras and more")
+                        Text("Pick your device and follow simple picture steps")
                             .font(.subheadline).foregroundStyle(.secondary)
                             .multilineTextAlignment(.leading)
                     }

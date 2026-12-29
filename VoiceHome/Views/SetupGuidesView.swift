@@ -1,199 +1,305 @@
 import SwiftUI
 
-/// List of setup guides for Google Home and Nest devices.
-struct SetupGuidesView: View {
-    @State private var showChecklist = false
+// MARK: - Data types
 
-    var body: some View {
-        List {
-            Section {
-                Button { showChecklist.toggle() } label: {
-                    HStack(spacing: 14) {
-                        IconBadge(symbol: "checklist", color: Palette.green, size: 42)
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text("Before you start").font(.headline).foregroundStyle(.primary)
-                            Text("6 checks that fix most setup problems").font(.subheadline).foregroundStyle(.secondary)
-                        }
-                        Spacer()
-                        Image(systemName: showChecklist ? "chevron.up" : "chevron.down")
-                            .font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
-                    }
-                }
-                if showChecklist {
-                    ForEach(Array(SetupGuides.beforeYouStart.enumerated()), id: \.offset) { index, item in
-                        NumberedRow(number: index + 1, text: item, color: Palette.color(at: index))
-                    }
-                }
-            }
-
-            ForEach(Array(SetupGuides.groups.enumerated()), id: \.element.id) { groupIndex, group in
-                Section(group.title) {
-                    ForEach(Array(group.guides.enumerated()), id: \.element.id) { index, guide in
-                        NavigationLink { SetupGuideDetailView(guide: guide, color: color(groupIndex, index)) } label: {
-                            HStack(spacing: 14) {
-                                IconBadge(symbol: guide.symbol, color: color(groupIndex, index), size: 42)
-                                VStack(alignment: .leading, spacing: 2) {
-                                    Text(guide.title).font(.body.weight(.semibold))
-                                    Text(guide.models.prefix(3).joined(separator: ", ") + (guide.models.count > 3 ? "…" : ""))
-                                        .font(.caption).foregroundStyle(.secondary).lineLimit(2)
-                                }
-                            }
-                            .padding(.vertical, 2)
-                        }
-                    }
-                }
-            }
-
-            Section {
-                Link(destination: SetupGuides.helpCenter) {
-                    Label("Google Home & Nest Help Center", systemImage: "safari")
-                }
-            } footer: {
-                Text("Short summaries of Google's help pages. Apps and steps change over time, so each guide links to the official page. Google, Google Home, Google Nest, Chromecast and Google TV are trademarks of Google LLC. Voice Home is not affiliated with Google.")
-            }
-        }
-        .navigationTitle("Device setup guides")
-    }
-
-    private func color(_ group: Int, _ index: Int) -> Color {
-        Palette.color(at: group * 2 + index)
-    }
+struct SetupStep: Hashable {
+    let title: String
+    let detail: String
+    let symbol: String
+    let badge: String
 }
 
-struct SetupGuideDetailView: View {
-    let guide: SetupGuide
-    let color: Color
+struct SetupDevice: Identifiable, Hashable {
+    let id: String
+    let name: String
+    let symbol: String
+    let models: [String]
+    let steps: [SetupStep]
+    let tips: [String]
+    let officialURL: URL
+    let voiceHomeTip: String?
+}
+
+// MARK: - Pick a device
+
+struct SetupGuidesView: View {
+    private let columns = [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)]
 
     var body: some View {
-        List {
-            Section {
-                VStack(alignment: .leading, spacing: 12) {
-                    HStack(spacing: 14) {
-                        IconBadge(symbol: guide.symbol, color: color, size: 56)
-                        Text(guide.title).font(.title3.bold())
-                    }
-                    Text(guide.intro).foregroundStyle(.secondary)
-                    FlowChips(items: guide.models, color: color)
-                }
-                .padding(.vertical, 6)
-            }
+        ScrollView {
+            VStack(alignment: .leading, spacing: 18) {
+                Text("What are you setting up?")
+                    .font(.title2.bold())
+                    .padding(.top, 4)
 
-            Section("Steps") {
-                ForEach(Array(guide.steps.enumerated()), id: \.offset) { index, step in
-                    NumberedRow(number: index + 1, text: step, color: Palette.color(at: index))
-                }
-            }
-
-            if !guide.tips.isEmpty {
-                Section("Tips") {
-                    ForEach(guide.tips, id: \.self) { tip in
-                        Label {
-                            Text(tip)
-                        } icon: {
-                            Image(systemName: "lightbulb.fill").foregroundStyle(Palette.yellow)
+                NavigationLink {
+                    SetupWizardView(title: "Before you start", steps: SetupGuides.beforeYouStart,
+                                    color: Palette.green, device: nil)
+                } label: {
+                    HStack(spacing: 12) {
+                        IconBadge(symbol: "checklist", color: .white, size: 44)
+                            .background(Color.white.opacity(0.18), in: RoundedRectangle(cornerRadius: 13, style: .continuous))
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Before you start").font(.headline)
+                            Text("5 quick checks · 1 minute").font(.subheadline).opacity(0.9)
                         }
+                        Spacer()
+                        Image(systemName: "chevron.right").font(.headline)
+                    }
+                    .foregroundStyle(.white)
+                    .padding(14)
+                    .background(Palette.green.gradient, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                }
+                .buttonStyle(.plain)
+
+                LazyVGrid(columns: columns, spacing: 12) {
+                    ForEach(Array(SetupGuides.devices.enumerated()), id: \.element.id) { index, device in
+                        NavigationLink {
+                            SetupWizardView(title: device.name, steps: device.steps,
+                                            color: Palette.color(at: index), device: device)
+                        } label: {
+                            DeviceTile(device: device, color: Palette.color(at: index))
+                        }
+                        .buttonStyle(.plain)
                     }
                 }
-            }
 
-            if let tip = guide.voiceHomeTip {
-                Section("Then in Voice Home") {
-                    Label {
-                        Text(tip)
-                    } icon: {
-                        Image(systemName: "sparkles").foregroundStyle(Palette.purple)
-                    }
-                }
+                Text("Short summaries of Google's help pages. Each device links to the official guide. Google, Google Home, Google Nest, Chromecast and Google TV are trademarks of Google LLC. Voice Home is not affiliated with Google.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
             }
-
-            Section {
-                Link(destination: guide.officialURL) {
-                    Label("Open Google's official guide", systemImage: "safari")
-                }
-                Link(destination: URL(string: "https://apps.apple.com/app/id680819774")!) {
-                    Label("Get the Google Home app", systemImage: "arrow.down.app")
-                }
-            } footer: {
-                Text("Steps can change when Google updates its apps. If something looks different, follow the official guide.")
-            }
+            .padding(16)
         }
-        .navigationTitle(guide.title)
+        .background(Color.screenBackground)
+        .navigationTitle("Set up a device")
         .navigationBarTitleDisplayMode(.inline)
     }
 }
 
-private struct NumberedRow: View {
-    let number: Int
-    let text: String
+private struct DeviceTile: View {
+    let device: SetupDevice
     let color: Color
 
     var body: some View {
-        HStack(alignment: .top, spacing: 12) {
-            Text("\(number)")
-                .font(.caption.bold())
+        VStack(spacing: 10) {
+            Image(systemName: device.symbol)
+                .font(.system(size: 34, weight: .semibold))
                 .foregroundStyle(.white)
-                .frame(width: 24, height: 24)
-                .background(color, in: Circle())
-                .accessibilityHidden(true)
-            Text(text)
-                .fixedSize(horizontal: false, vertical: true)
+                .frame(width: 72, height: 72)
+                .background(color.gradient, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+            Text(device.name)
+                .font(.subheadline.weight(.semibold))
+                .multilineTextAlignment(.center)
+                .lineLimit(2, reservesSpace: true)
+                .foregroundStyle(.primary)
+            Text("\(device.steps.count) steps")
+                .font(.caption)
+                .foregroundStyle(.secondary)
         }
-        .padding(.vertical, 2)
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 16)
+        .padding(.horizontal, 8)
+        .background(Color.cardBackground, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("Step \(number). \(text)")
+        .accessibilityHint("Opens the setup steps")
     }
 }
 
-/// Model names as small coloured chips that wrap onto new lines.
-private struct FlowChips: View {
-    let items: [String]
+// MARK: - One step at a time
+
+struct SetupWizardView: View {
+    let title: String
+    let steps: [SetupStep]
+    let color: Color
+    let device: SetupDevice?
+
+    @Environment(\.dismiss) private var dismiss
+    @State private var page = 0
+
+    private var pageCount: Int { steps.count + 1 }   // last page = "Done"
+    private var isDone: Bool { page >= steps.count }
+
+    var body: some View {
+        VStack(spacing: 0) {
+            ProgressView(value: Double(min(page + 1, pageCount)), total: Double(pageCount))
+                .tint(color)
+                .padding(.horizontal, 20)
+                .padding(.top, 8)
+
+            TabView(selection: $page) {
+                ForEach(Array(steps.enumerated()), id: \.offset) { index, step in
+                    StepPage(step: step, number: index + 1, total: steps.count, color: color, active: page == index)
+                        .tag(index)
+                }
+                DonePage(device: device, color: color)
+                    .tag(steps.count)
+            }
+            .tabViewStyle(.page(indexDisplayMode: .never))
+            .animation(.easeInOut, value: page)
+
+            HStack(spacing: 12) {
+                if page > 0 {
+                    Button {
+                        page -= 1
+                    } label: {
+                        Label("Back", systemImage: "chevron.left")
+                            .font(.headline)
+                            .frame(maxWidth: .infinity, minHeight: 54)
+                            .background(color.opacity(0.14), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                            .foregroundStyle(color)
+                    }
+                    .frame(maxWidth: 130)
+                }
+                Button {
+                    if isDone { dismiss() } else { page += 1 }
+                } label: {
+                    Text(isDone ? "Finish" : (page == steps.count - 1 ? "Done" : "Next"))
+                        .font(.headline)
+                        .frame(maxWidth: .infinity, minHeight: 54)
+                        .background(color.gradient, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                        .foregroundStyle(.white)
+                }
+            }
+            .padding(.horizontal, 20)
+            .padding(.bottom, 12)
+            .padding(.top, 4)
+        }
+        .background(Color.screenBackground)
+        .navigationTitle(title)
+        .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
+private struct StepIllustration: View {
+    let symbol: String
+    let badge: String
+    let color: Color
+    let active: Bool
+
+    var body: some View {
+        ZStack(alignment: .bottomTrailing) {
+            ZStack {
+                RoundedRectangle(cornerRadius: 44, style: .continuous)
+                    .fill(color.gradient)
+                Circle()
+                    .fill(.white.opacity(0.12))
+                    .frame(width: 170, height: 170)
+                    .offset(x: -60, y: -70)
+                Circle()
+                    .fill(.white.opacity(0.10))
+                    .frame(width: 120, height: 120)
+                    .offset(x: 80, y: 80)
+                Image(systemName: symbol)
+                    .font(.system(size: 92, weight: .semibold))
+                    .foregroundStyle(.white)
+                    .symbolEffect(.bounce, value: active)
+            }
+            .frame(width: 230, height: 230)
+            .clipShape(RoundedRectangle(cornerRadius: 44, style: .continuous))
+
+            Image(systemName: badge)
+                .font(.system(size: 30, weight: .bold))
+                .foregroundStyle(color)
+                .frame(width: 74, height: 74)
+                .background(.white, in: Circle())
+                .overlay(Circle().stroke(color.opacity(0.25), lineWidth: 3))
+                .shadow(color: .black.opacity(0.15), radius: 8, y: 4)
+                .offset(x: 18, y: 18)
+        }
+        .padding(.trailing, 18)
+        .padding(.bottom, 18)
+        .accessibilityHidden(true)
+    }
+}
+
+private struct StepPage: View {
+    let step: SetupStep
+    let number: Int
+    let total: Int
+    let color: Color
+    let active: Bool
+
+    var body: some View {
+        ScrollView {
+            VStack(spacing: 22) {
+                Spacer(minLength: 8)
+                StepIllustration(symbol: step.symbol, badge: step.badge, color: color, active: active)
+                Text("Step \(number) of \(total)")
+                    .font(.subheadline.weight(.bold))
+                    .foregroundStyle(color)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 6)
+                    .background(color.opacity(0.14), in: Capsule())
+                Text(step.title)
+                    .font(.title.bold())
+                    .multilineTextAlignment(.center)
+                Text(step.detail)
+                    .font(.title3)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.horizontal, 24)
+        }
+        .accessibilityElement(children: .combine)
+    }
+}
+
+private struct DonePage: View {
+    let device: SetupDevice?
     let color: Color
 
     var body: some View {
-        WrapLayout(spacing: 6) {
-            ForEach(items, id: \.self) { item in
-                Text(item)
-                    .font(.caption.weight(.medium))
+        ScrollView {
+            VStack(spacing: 18) {
+                StepIllustration(symbol: "checkmark", badge: "party.popper.fill", color: Palette.green, active: true)
+                    .padding(.top, 8)
+                Text(device == nil ? "You're ready!" : "All set!")
+                    .font(.title.bold())
+                Text(device == nil ? "Now pick the device you want to set up." : "Say “What time is it?” to test it.")
+                    .font(.title3)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+
+                if let device {
+                    VStack(alignment: .leading, spacing: 12) {
+                        Label("If something goes wrong", systemImage: "lightbulb.fill")
+                            .font(.headline)
+                            .foregroundStyle(Palette.orange)
+                        ForEach(device.tips, id: \.self) { tip in
+                            Text("• " + tip).font(.body)
+                        }
+                        if let tip = device.voiceHomeTip {
+                            Label(tip, systemImage: "speaker.wave.2.fill")
+                                .font(.body)
+                                .foregroundStyle(color)
+                                .padding(.top, 4)
+                        }
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(16)
+                    .background(Color.cardBackground, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+
+                    VStack(spacing: 0) {
+                        Link(destination: device.officialURL) {
+                            Label("Google's official guide", systemImage: "arrow.up.right.square")
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .padding(16)
+                        }
+                        Divider().padding(.leading, 16)
+                        Link(destination: SetupGuides.googleHomeApp) {
+                            Label("Get the Google Home app", systemImage: "arrow.down.app")
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .padding(16)
+                        }
+                    }
+                    .font(.body.weight(.semibold))
                     .foregroundStyle(color)
-                    .padding(.horizontal, 10).padding(.vertical, 5)
-                    .background(color.opacity(0.12), in: Capsule())
+                    .background(Color.cardBackground, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                }
             }
-        }
-    }
-}
-
-private struct WrapLayout: Layout {
-    var spacing: CGFloat = 6
-
-    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
-        let maxWidth = proposal.width ?? .infinity
-        var x: CGFloat = 0, y: CGFloat = 0, rowHeight: CGFloat = 0, widest: CGFloat = 0
-        for view in subviews {
-            let size = view.sizeThatFits(.unspecified)
-            if x > 0, x + size.width > maxWidth {
-                y += rowHeight + spacing
-                x = 0
-                rowHeight = 0
-            }
-            x += size.width + spacing
-            rowHeight = max(rowHeight, size.height)
-            widest = max(widest, x - spacing)
-        }
-        return CGSize(width: min(widest, maxWidth), height: y + rowHeight)
-    }
-
-    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
-        var x = bounds.minX, y = bounds.minY, rowHeight: CGFloat = 0
-        for view in subviews {
-            let size = view.sizeThatFits(.unspecified)
-            if x > bounds.minX, x + size.width > bounds.maxX {
-                y += rowHeight + spacing
-                x = bounds.minX
-                rowHeight = 0
-            }
-            view.place(at: CGPoint(x: x, y: y), proposal: ProposedViewSize(size))
-            x += size.width + spacing
-            rowHeight = max(rowHeight, size.height)
+            .padding(.horizontal, 20)
+            .padding(.bottom, 12)
         }
     }
 }
