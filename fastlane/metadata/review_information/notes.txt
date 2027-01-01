@@ -14,7 +14,7 @@ HOW TO TEST (no smart speaker needed)
 3. Settings > Family mode > turn on to see the large-button screen (no PIN is set by default).
 4. Remote tab > "New device?" > "Smart speaker" > tap Next through the steps.
 
-COMPETITOR ANALYSIS: HOW VOICE HOME IS DIFFERENT
+COMPETITOR ANALYSIS: HOW HOME HELPER IS DIFFERENT
 Most similar apps are either (a) speaker setup guides or (b) static lists of voice commands to read. Home Helper is neither. Its core is running the user's own requests and routines hands-free; the setup help is a small extra that links to Google's official pages:
 
 1. Multi-step routines: users build their own sequence (e.g. lights off, set alarm, play music) and the app speaks each step in order. Command-list apps speak one phrase at a time.
