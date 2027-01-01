@@ -3,7 +3,7 @@ Thank you for reviewing Home Helper (formerly Voice Home).
 WHAT IT IS
 Home Helper is a voice remote and routine player for smart speakers. When the user taps a button, a routine, a Home Screen widget or asks Siri, the iPhone speaks the wake word and the request out loud (AVSpeechSynthesizer). A smart speaker nearby hears it and responds. The app does not pair with, sign in to, or control any device or account directly.
 
-WHAT'S NEW IN 1.3.1
+WHAT'S NEW IN 1.3.2
 - Device setup help: Remote tab > "New device?" (or Settings > Help > Device setup guides). The user picks a device and sees one illustration and one short line per step, with a link to Google's official page at the end. Text is our own summary; pictures use SF Symbols.
 - Steps that open the Google Home app show a button to its App Store page.
 - New name "Home Helper for Google Home" and colours from the app icon.
