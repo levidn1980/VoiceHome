@@ -9,7 +9,7 @@ WHAT'S NEW IN 1.3.1
 - New name "Home Helper for Google Home" and colours from the app icon.
 
 HOW TO TEST (no smart speaker needed)
-1. Turn the volume up. Remote tab > Quick buttons > "Lights On". You will hear the wake word and "turn on the lights". The bar at the top shows the text and has a Stop button.
+1. Turn the volume up. Remote tab > Quick buttons > "Lights On". You will hear the wake word and "turn on the lights", with a Stop button at the top.
 2. Routines tab > "Good Night" > play. Three requests are spoken in order with a pause between them.
 3. Settings > Family mode > turn on to see the large-button screen (no PIN is set by default).
 4. Remote tab > "New device?" > "Smart speaker" > tap Next through the steps.
