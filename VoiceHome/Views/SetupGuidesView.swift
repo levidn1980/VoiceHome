@@ -7,6 +7,8 @@ struct SetupStep: Hashable {
     let detail: String
     let symbol: String
     let badge: String
+    /// Shows a button that opens the Google Home app's App Store page.
+    var appLink = false
 }
 
 struct SetupDevice: Identifiable, Hashable {
@@ -64,7 +66,7 @@ struct SetupGuidesView: View {
                     }
                 }
 
-                Text("Short summaries of Google's help pages. Each device links to the official guide. Google, Google Home, Google Nest, Chromecast and Google TV are trademarks of Google LLC. Voice Home is not affiliated with Google.")
+                Text("Short summaries of Google's help pages. Each device links to the official guide. Google, Google Home, Google Nest, Chromecast and Google TV are trademarks of Google LLC. Home Helper is not affiliated with Google.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }
@@ -233,11 +235,21 @@ private struct StepPage: View {
                     .font(.title3)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
+                if step.appLink {
+                    Link(destination: SetupGuides.googleHomeApp) {
+                        Label("Get Google Home on the App Store", systemImage: "arrow.down.app.fill")
+                            .font(.headline)
+                            .padding(.horizontal, 20)
+                            .frame(minHeight: 50)
+                            .foregroundStyle(color)
+                            .background(color.opacity(0.14), in: Capsule())
+                    }
+                    .padding(.top, 4)
+                }
             }
             .frame(maxWidth: .infinity)
             .padding(.horizontal, 24)
         }
-        .accessibilityElement(children: .combine)
     }
 }
 

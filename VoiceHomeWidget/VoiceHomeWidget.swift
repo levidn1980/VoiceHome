@@ -65,7 +65,7 @@ struct ButtonsWidgetView: View {
         if entry.buttons.isEmpty {
             VStack(spacing: 6) {
                 Image(systemName: "dot.radiowaves.left.and.right").font(.title2)
-                Text("Open Voice Home to add buttons").font(.caption).multilineTextAlignment(.center)
+                Text("Open Home Helper to add buttons").font(.caption).multilineTextAlignment(.center)
             }
             .foregroundStyle(.white)
             .widgetURL(AppURL.home)
@@ -106,7 +106,7 @@ struct ButtonsWidgetView: View {
     private var header: some View {
         HStack(spacing: 6) {
             Image(systemName: "dot.radiowaves.left.and.right")
-            Text("Voice Home").font(.caption.bold())
+            Text("Home Helper").font(.caption.bold())
             Spacer()
         }
         .foregroundStyle(.white)
@@ -122,7 +122,7 @@ struct ButtonsWidget: Widget {
                                    startPoint: .topLeading, endPoint: .bottomTrailing)
                 }
         }
-        .configurationDisplayName("Voice Home Buttons")
+        .configurationDisplayName("Home Helper Buttons")
         .description("Run routines and say commands to your smart speaker. Touch and hold to choose buttons.")
         .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
     }

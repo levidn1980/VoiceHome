@@ -6,7 +6,7 @@ import Foundation
 
 struct RunRoutineIntent: AppIntent {
     static var title: LocalizedStringResource = "Run Routine"
-    static var description = IntentDescription("Says every step of a Voice Home routine out loud for your smart speaker.")
+    static var description = IntentDescription("Says every step of a Home Helper routine out loud for your smart speaker.")
     static var openAppWhenRun = true
 
     @Parameter(title: "Routine")
@@ -22,7 +22,7 @@ struct RunRoutineIntent: AppIntent {
     func perform() async throws -> some IntentResult & ProvidesDialog {
         let model = AppModel.shared
         guard let id = UUID(uuidString: routine.id), let found = model.routine(id) else {
-            return .result(dialog: "I couldn't find that routine in Voice Home.")
+            return .result(dialog: "I couldn't find that routine in Home Helper.")
         }
         SpeechService.shared.run(found, settings: model.settings)
         return .result(dialog: "Running \(found.name).")

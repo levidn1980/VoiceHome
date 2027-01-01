@@ -21,7 +21,7 @@ struct OnboardingView: View {
             .indexViewStyle(.page(backgroundDisplayMode: .always))
 
             VStack(spacing: 6) {
-                Button(page < pageCount - 1 ? "Continue" : "Start using Voice Home") {
+                Button(page < pageCount - 1 ? "Continue" : "Start using Home Helper") {
                     if page < pageCount - 1 {
                         withAnimation { page += 1 }
                     } else {

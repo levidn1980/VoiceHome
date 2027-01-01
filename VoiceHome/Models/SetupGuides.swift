@@ -6,7 +6,7 @@ enum SetupGuides {
     static let googleHomeApp = URL(string: "https://apps.apple.com/app/id680819774")!
 
     static let beforeYouStart: [SetupStep] = [
-        .init(title: "Update the Google Home app", detail: "And sign in with your Google Account.", symbol: "arrow.down.app.fill", badge: "house.fill"),
+        .init(title: "Get the Google Home app", detail: "Install or update it, then sign in with your Google Account.", symbol: "arrow.down.app.fill", badge: "house.fill", appLink: true),
         .init(title: "Turn on Bluetooth", detail: "Your iPhone needs iOS 17 or later.", symbol: "dot.radiowaves.left.and.right", badge: "iphone"),
         .init(title: "Allow Location and Local Network", detail: "Settings → Privacy & Security → Google Home.", symbol: "location.fill", badge: "network"),
         .init(title: "Use your home Wi-Fi", detail: "Not a guest network. Turn off VPN and iCloud Private Relay.", symbol: "wifi", badge: "house.fill"),
@@ -19,7 +19,7 @@ enum SetupGuides {
             models: ["Google Home Speaker", "Nest Audio", "Nest Mini", "Home Mini"],
             steps: [
                 .init(title: "Plug in your speaker", detail: "Wait until it says it's ready.", symbol: "powerplug.fill", badge: "hifispeaker.fill"),
-                .init(title: "Open the Google Home app", detail: "Get it free from the App Store if you don't have it.", symbol: "iphone", badge: "house.fill"),
+                .init(title: "Open the Google Home app", detail: "Don't have it? Tap the button below to get it.", symbol: "iphone", badge: "house.fill", appLink: true),
                 .init(title: "Tap + then Device", detail: "If a setup pop-up appears by itself, just tap Set up.", symbol: "plus.circle.fill", badge: "iphone"),
                 .init(title: "Scan the QR code", detail: "It's on the bottom of the speaker.", symbol: "qrcode.viewfinder", badge: "camera.fill"),
                 .init(title: "Wait for “Connected”", detail: "Keep your iPhone close to the device.", symbol: "checkmark.circle.fill", badge: "dot.radiowaves.left.and.right"),
@@ -29,14 +29,14 @@ enum SetupGuides {
             ],
             tips: ["Can't find the speaker? Turn on Bluetooth and move closer.", "Still stuck? Try your router's 2.4 GHz Wi-Fi."],
             officialURL: URL(string: "https://support.google.com/googlenest/answer/7029485?co=GENIE.Platform%3DiOS")!,
-            voiceHomeTip: "In Voice Home, open Settings and pick the assistant your speaker uses."
+            voiceHomeTip: "In Home Helper, open Settings and pick the assistant your speaker uses."
         ),
         SetupDevice(
             id: "display", name: "Smart display", symbol: "rectangle.on.rectangle",
             models: ["Nest Hub", "Nest Hub Max"],
             steps: [
                 .init(title: "Plug in your display", detail: "Wait for the setup screen.", symbol: "powerplug.fill", badge: "rectangle.on.rectangle"),
-                .init(title: "Open the Google Home app", detail: "Get it free from the App Store if you don't have it.", symbol: "iphone", badge: "house.fill"),
+                .init(title: "Open the Google Home app", detail: "Don't have it? Tap the button below to get it.", symbol: "iphone", badge: "house.fill", appLink: true),
                 .init(title: "Tap + then Device", detail: "If a setup pop-up appears by itself, just tap Set up.", symbol: "plus.circle.fill", badge: "iphone"),
                 .init(title: "Scan the QR code", detail: "It shows on the display's screen.", symbol: "qrcode.viewfinder", badge: "camera.fill"),
                 .init(title: "Wait for “Connected”", detail: "Keep your iPhone close to the device.", symbol: "checkmark.circle.fill", badge: "dot.radiowaves.left.and.right"),
@@ -46,7 +46,7 @@ enum SetupGuides {
             ],
             tips: ["No QR code? Tap Use setup code in the app.", "Still stuck? Try your router's 2.4 GHz Wi-Fi."],
             officialURL: URL(string: "https://support.google.com/googlenest/answer/7029485?co=GENIE.Platform%3DiOS")!,
-            voiceHomeTip: "In Voice Home, open Settings and pick the assistant your display uses."
+            voiceHomeTip: "In Home Helper, open Settings and pick the assistant your display uses."
         ),
         SetupDevice(
             id: "tvstreamer", name: "Google TV Streamer", symbol: "tv.fill",
@@ -56,21 +56,21 @@ enum SetupGuides {
                 .init(title: "Switch the TV to that HDMI", detail: "Use your TV's Input or Source button.", symbol: "tv", badge: "arrow.left.arrow.right"),
                 .init(title: "Pair the remote", detail: "Follow the prompt on the TV.", symbol: "av.remote.fill", badge: "dot.radiowaves.right"),
                 .init(title: "Pick your language", detail: "Then choose your country or region.", symbol: "globe", badge: "character.bubble.fill"),
-                .init(title: "Open the Google Home app", detail: "Get it free from the App Store if you don't have it.", symbol: "iphone", badge: "house.fill"),
+                .init(title: "Open the Google Home app", detail: "Don't have it? Tap the button below to get it.", symbol: "iphone", badge: "house.fill", appLink: true),
                 .init(title: "Tap + then Device", detail: "If a setup pop-up appears by itself, just tap Set up.", symbol: "plus.circle.fill", badge: "iphone"),
                 .init(title: "Scan the QR code", detail: "It shows on your TV screen.", symbol: "qrcode.viewfinder", badge: "camera.fill"),
                 .init(title: "Finish on the TV", detail: "Sign in and pick your apps with the remote.", symbol: "checkmark.rectangle.fill", badge: "person.fill"),
             ],
             tips: ["No phone handy? Hold Back on the remote and set up on the TV.", "4K needs a TV with HDCP 2.2."],
             officialURL: URL(string: "https://support.google.com/chromecast/answer/15157762")!,
-            voiceHomeTip: "Try Voice Home's TV & Video ideas with your speaker."
+            voiceHomeTip: "Try Home Helper's TV & Video ideas with your speaker."
         ),
         SetupDevice(
             id: "chromecast", name: "Chromecast (older)", symbol: "airplayvideo",
             models: ["Chromecast", "Chromecast Ultra", "Chromecast Audio"],
             steps: [
                 .init(title: "Plug it into the TV and power", detail: "Chromecast Audio goes into a speaker.", symbol: "tv.fill", badge: "powerplug.fill"),
-                .init(title: "Open the Google Home app", detail: "Get it free from the App Store if you don't have it.", symbol: "iphone", badge: "house.fill"),
+                .init(title: "Open the Google Home app", detail: "Don't have it? Tap the button below to get it.", symbol: "iphone", badge: "house.fill", appLink: true),
                 .init(title: "Tap + then Device", detail: "If a setup pop-up appears by itself, just tap Set up.", symbol: "plus.circle.fill", badge: "iphone"),
                 .init(title: "Check the code matches", detail: "The same code shows on the TV and in the app.", symbol: "number.square.fill", badge: "checkmark"),
                 .init(title: "Join your Wi-Fi", detail: "Pick your home Wi-Fi and type its password.", symbol: "wifi", badge: "lock.fill"),
@@ -87,7 +87,7 @@ enum SetupGuides {
                 .init(title: "Connect modem to router", detail: "Use the Ethernet cable and the WAN port.", symbol: "cable.connector", badge: "wifi.router.fill"),
                 .init(title: "Plug in the router", detail: "Then wait 1–2 minutes.", symbol: "powerplug.fill", badge: "wifi.router.fill"),
                 .init(title: "Wait for a slow pulsing light", detail: "Blue on Wifi Pro and Google Wifi, white on Nest Wifi.", symbol: "light.beacon.max.fill", badge: "clock.fill"),
-                .init(title: "Open the Google Home app", detail: "Get it free from the App Store if you don't have it.", symbol: "iphone", badge: "house.fill"),
+                .init(title: "Open the Google Home app", detail: "Don't have it? Tap the button below to get it.", symbol: "iphone", badge: "house.fill", appLink: true),
                 .init(title: "Tap + then Device", detail: "If a setup pop-up appears by itself, just tap Set up.", symbol: "plus.circle.fill", badge: "iphone"),
                 .init(title: "Scan the QR code", detail: "It's on the bottom of the router.", symbol: "qrcode.viewfinder", badge: "camera.fill"),
                 .init(title: "Name your Wi-Fi", detail: "Then choose a password.", symbol: "key.fill", badge: "wifi"),
@@ -102,7 +102,7 @@ enum SetupGuides {
             models: ["Nest Cam (battery)", "Nest Cam (wired)", "Nest Cam with Floodlight"],
             steps: [
                 .init(title: "Charge it fully", detail: "Battery models only.", symbol: "battery.100.bolt", badge: "video.fill"),
-                .init(title: "Open the Google Home app", detail: "Get it free from the App Store if you don't have it.", symbol: "iphone", badge: "house.fill"),
+                .init(title: "Open the Google Home app", detail: "Don't have it? Tap the button below to get it.", symbol: "iphone", badge: "house.fill", appLink: true),
                 .init(title: "Tap + then Device", detail: "If a setup pop-up appears by itself, just tap Set up.", symbol: "plus.circle.fill", badge: "iphone"),
                 .init(title: "Scan the QR code", detail: "Do this before you mount the camera.", symbol: "qrcode.viewfinder", badge: "camera.fill"),
                 .init(title: "Join your Wi-Fi", detail: "Pick your home Wi-Fi and type its password.", symbol: "wifi", badge: "lock.fill"),
@@ -111,7 +111,7 @@ enum SetupGuides {
             ],
             tips: ["Weak Wi-Fi outside? Add a Wifi point closer.", "Older Nest Cam IQ used the Nest app, which retires on January 25, 2027."],
             officialURL: URL(string: "https://support.google.com/googlenest/answer/9293657")!,
-            voiceHomeTip: "With a Nest Hub, try a Voice Home button like “show the front door camera”."
+            voiceHomeTip: "With a Nest Hub, try a Home Helper button like “show the front door camera”."
         ),
         SetupDevice(
             id: "doorbell", name: "Nest Doorbell", symbol: "bell.fill",
@@ -119,7 +119,7 @@ enum SetupGuides {
             steps: [
                 .init(title: "Charge it", detail: "Battery model: until the light is solid white.", symbol: "battery.100.bolt", badge: "bell.fill"),
                 .init(title: "Wired? Turn off the power", detail: "Switch off the doorbell at the breaker first.", symbol: "bolt.slash.fill", badge: "exclamationmark.triangle.fill"),
-                .init(title: "Open the Google Home app", detail: "Get it free from the App Store if you don't have it.", symbol: "iphone", badge: "house.fill"),
+                .init(title: "Open the Google Home app", detail: "Don't have it? Tap the button below to get it.", symbol: "iphone", badge: "house.fill", appLink: true),
                 .init(title: "Tap + then Device", detail: "If a setup pop-up appears by itself, just tap Set up.", symbol: "plus.circle.fill", badge: "iphone"),
                 .init(title: "Scan the QR code", detail: "It's on the back of the doorbell.", symbol: "qrcode.viewfinder", badge: "camera.fill"),
                 .init(title: "Join your Wi-Fi", detail: "Pick your home Wi-Fi and type its password.", symbol: "wifi", badge: "lock.fill"),
@@ -135,7 +135,7 @@ enum SetupGuides {
             models: ["Nest Learning Thermostat (4th gen)", "Nest Thermostat"],
             steps: [
                 .init(title: "Check it fits your system", detail: "Use Google's compatibility checker.", symbol: "checklist", badge: "thermometer.medium"),
-                .init(title: "Open the Google Home app", detail: "Get it free from the App Store if you don't have it.", symbol: "iphone", badge: "house.fill"),
+                .init(title: "Open the Google Home app", detail: "Don't have it? Tap the button below to get it.", symbol: "iphone", badge: "house.fill", appLink: true),
                 .init(title: "Tap + then Device", detail: "If a setup pop-up appears by itself, just tap Set up.", symbol: "plus.circle.fill", badge: "iphone"),
                 .init(title: "Turn off power at the breaker", detail: "Safety first, before touching wires.", symbol: "bolt.slash.fill", badge: "exclamationmark.triangle.fill"),
                 .init(title: "Photograph the old wiring", detail: "Then remove the old thermostat.", symbol: "camera.fill", badge: "cable.connector"),
@@ -145,7 +145,7 @@ enum SetupGuides {
             ],
             tips: ["Installed by a pro? Just add it in the app.", "Unsure about wires? Ask a professional."],
             officialURL: URL(string: "https://support.google.com/googlenest/answer/10125150")!,
-            voiceHomeTip: "Add a Voice Home button like “set the thermostat to 22 degrees”."
+            voiceHomeTip: "Add a Home Helper button like “set the thermostat to 22 degrees”."
         ),
         SetupDevice(
             id: "protect", name: "Nest Protect", symbol: "smoke.fill",
@@ -167,7 +167,7 @@ enum SetupGuides {
             steps: [
                 .init(title: "Check you have a hub", detail: "Matter lock: a Thread hub such as Nest Hub (2nd gen) or Nest Wifi Pro. Nest × Yale: a Nest Connect.", symbol: "point.3.connected.trianglepath.dotted", badge: "lock.fill"),
                 .init(title: "Install the lock", detail: "Follow the printed guide in the box.", symbol: "door.left.hand.closed", badge: "screwdriver.fill"),
-                .init(title: "Open the Google Home app", detail: "Get it free from the App Store if you don't have it.", symbol: "iphone", badge: "house.fill"),
+                .init(title: "Open the Google Home app", detail: "Don't have it? Tap the button below to get it.", symbol: "iphone", badge: "house.fill", appLink: true),
                 .init(title: "Tap + then Device", detail: "If a setup pop-up appears by itself, just tap Set up.", symbol: "plus.circle.fill", badge: "iphone"),
                 .init(title: "Scan the QR code", detail: "Scan the lock's code.", symbol: "qrcode.viewfinder", badge: "camera.fill"),
                 .init(title: "Test lock and unlock", detail: "From the app and the keypad.", symbol: "lock.open.fill", badge: "checkmark"),

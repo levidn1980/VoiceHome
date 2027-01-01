@@ -1,1 +1,1 @@
-Voice Home: Speaker Remote
+Home Helper for Google Home

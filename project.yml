@@ -36,7 +36,7 @@ targets:
     info:
       path: VoiceHome/Info.plist
       properties:
-        CFBundleDisplayName: Voice Home
+        CFBundleDisplayName: Home Helper
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         UILaunchScreen:
@@ -70,7 +70,7 @@ targets:
     info:
       path: VoiceHomeWidget/Info.plist
       properties:
-        CFBundleDisplayName: Voice Home
+        CFBundleDisplayName: Home Helper
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         NSExtension:

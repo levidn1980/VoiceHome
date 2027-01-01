@@ -1,3 +1,4 @@
-New: Device setup help. Pick your device, then follow one picture and one short line per step (Remote tab or Settings → Help).
+Voice Home is now Home Helper.
+New: Device setup help. Pick your device, then follow one picture and one short line per step, with a button to get the Google Home app (Remote tab or Settings → Help).
 Fresh colours to match the app icon.
 Improvements and fixes.

@@ -1,4 +1,4 @@
-Voice Home is a remote for your smart speaker. Tap a button and your iPhone says it out loud, wake word first, so the speaker nearby hears it and gets it done.
+Home Helper is a remote for your smart speaker. Tap a button and your iPhone says it out loud, wake word first, so the speaker nearby hears it and gets it done.
 
 ROUTINES THAT WAIT FOR THE ANSWER
 "Good Night" can turn off the lights, set an alarm and play calm music. With Smart wait, each step waits until your speaker has finished answering, so nothing gets talked over.
@@ -7,7 +7,7 @@ SPEAK NATURALLY
 Using a speaker with a newer AI assistant? Send a whole routine as one natural sentence, with a one-tap step-by-step fallback.
 
 SIRI, WIDGET AND LOCK SCREEN
-"Hey Siri, run Good Night in Voice Home." Pick the buttons on your Home Screen widget. Follow a running routine on the Lock Screen and Dynamic Island, and stop it with one tap.
+"Hey Siri, run Good Night in Home Helper." Pick the buttons on your Home Screen widget. Follow a running routine on the Lock Screen and Dynamic Island, and stop it with one tap.
 
 FAMILY MODE
 A locked screen of big, clear buttons for parents, grandparents and kids. Write button labels in your own language while the speaker still hears the command it understands. Optional PIN.
@@ -27,4 +27,4 @@ Quick buttons, ideas in 10 groups, favorites, your own commands, a command build
 NO ACCOUNT NEEDED
 No account needed. Your routines and settings stay on your iPhone. Free with ads; Family mode has no ads.
 
-Works with smart speakers that respond to a spoken wake word. Voice Home is an independent app and is not affiliated with Google LLC or Amazon.com, Inc.
+Works with smart speakers that respond to a spoken wake word. Home Helper is an independent app and is not affiliated with Google LLC or Amazon.com, Inc.

@@ -113,7 +113,7 @@ struct SettingsView: View {
             } header: {
                 Text("About")
             } footer: {
-                Text("Version \(appVersion)\n\nVoice Home is an independent app and is not affiliated with, endorsed or sponsored by Google LLC or Amazon.com, Inc. Google, Google Home, Nest and Gemini are trademarks of Google LLC. Alexa is a trademark of Amazon.com, Inc.")
+                Text("Version \(appVersion)\n\nHome Helper is an independent app and is not affiliated with, endorsed or sponsored by Google LLC or Amazon.com, Inc. Google, Google Home, Nest and Gemini are trademarks of Google LLC. Alexa is a trademark of Amazon.com, Inc.")
             }
         }
         .navigationTitle("Settings")

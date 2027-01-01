@@ -7,7 +7,7 @@ import AppTrackingTransparency
 /// AdMob IDs. Test IDs from Google are used until the real ones are filled in.
 /// Never tap your own live ads: AdMob can suspend the account.
 enum AdConfig {
-    // Real IDs from admob.google.com (Apps → Voice Home → Ad units). Leave empty to use test ads.
+    // Real IDs from admob.google.com (Apps → Home Helper → Ad units). Leave empty to use test ads.
     static let realAppOpen = "ca-app-pub-3986633967125744/7003717887"
     static let realInterstitial = "ca-app-pub-3986633967125744/7543928880"
     static let realBanner = "ca-app-pub-3986633967125744/2685198924"

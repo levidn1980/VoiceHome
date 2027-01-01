@@ -30,13 +30,13 @@ struct HelpView: View {
             "If you're not sure, keep Google Assistant: short, clear commands work on both.",
         ]),
         Topic(id: "siri", symbol: "mic.circle", title: "Use Siri", tips: [
-            "Say “Hey Siri, run Good Night in Voice Home” to start a routine.",
-            "Say “Hey Siri, speak a command with Voice Home” and tell Siri what to say.",
-            "Find more in the Shortcuts app under Voice Home.",
+            "Say “Hey Siri, run Good Night in Home Helper” to start a routine.",
+            "Say “Hey Siri, speak a command with Home Helper” and tell Siri what to say.",
+            "Find more in the Shortcuts app under Home Helper.",
         ]),
         Topic(id: "widget", symbol: "square.grid.2x2", title: "Add the widget", tips: [
             "Touch and hold the Home Screen, tap Edit, then Add Widget.",
-            "Search for Voice Home and choose a size.",
+            "Search for Home Helper and choose a size.",
             "Touch and hold the widget, tap Edit Widget and pick which routines and buttons it shows.",
         ]),
         Topic(id: "lock", symbol: "lock.iphone", title: "Lock Screen controls", tips: [
@@ -46,7 +46,7 @@ struct HelpView: View {
         Topic(id: "connect", symbol: "wifi", title: "Setting up a new speaker", tips: [
             "New speakers are set up in the maker's own app (for example Google Home or Amazon Alexa).",
             "Keep your iPhone on the same Wi‑Fi and turn on Bluetooth during setup.",
-            "Once the speaker answers “What time is it?”, Voice Home is ready to use.",
+            "Once the speaker answers “What time is it?”, Home Helper is ready to use.",
         ]),
     ]
 

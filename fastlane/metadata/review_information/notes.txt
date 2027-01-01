@@ -1,11 +1,12 @@
-Thank you for reviewing Voice Home.
+Thank you for reviewing Home Helper (formerly Voice Home).
 
 WHAT IT IS
-Voice Home is a voice remote and routine player for smart speakers. When the user taps a button, a routine, a Home Screen widget or asks Siri, the iPhone speaks the wake word and the request out loud (AVSpeechSynthesizer). A smart speaker nearby hears it and responds. The app does not pair with, sign in to, or control any device or account directly.
+Home Helper is a voice remote and routine player for smart speakers. When the user taps a button, a routine, a Home Screen widget or asks Siri, the iPhone speaks the wake word and the request out loud (AVSpeechSynthesizer). A smart speaker nearby hears it and responds. The app does not pair with, sign in to, or control any device or account directly.
 
 WHAT'S NEW IN 1.3.1
 - Device setup help: Remote tab > "New device?" (or Settings > Help > Device setup guides). The user picks a device and sees one illustration and one short line per step, with a link to Google's official page at the end. Text is our own summary; pictures use SF Symbols.
-- New colours taken from the app icon.
+- Steps that open the Google Home app show a button to its App Store page.
+- New name "Home Helper for Google Home" and colours from the app icon.
 
 HOW TO TEST (no smart speaker needed)
 1. Turn the volume up. Remote tab > Quick buttons > "Lights On". You will hear the wake word and "turn on the lights". The bar at the top shows the text and has a Stop button.
@@ -14,17 +15,17 @@ HOW TO TEST (no smart speaker needed)
 4. Remote tab > "New device?" > "Smart speaker" > tap Next through the steps.
 
 COMPETITOR ANALYSIS: HOW VOICE HOME IS DIFFERENT
-Most similar apps are either (a) speaker setup guides or (b) static lists of voice commands to read. Voice Home is neither. Its core is running the user's own requests and routines hands-free; the setup help is a small extra that links to Google's official pages:
+Most similar apps are either (a) speaker setup guides or (b) static lists of voice commands to read. Home Helper is neither. Its core is running the user's own requests and routines hands-free; the setup help is a small extra that links to Google's official pages:
 
 1. Multi-step routines: users build their own sequence (e.g. lights off, set alarm, play music) and the app speaks each step in order. Command-list apps speak one phrase at a time.
 2. Smart wait (optional, Settings > Speaking): with microphone permission, the app measures only the room's sound level on-device and waits until the speaker has finished answering before the next step. Nothing is recorded.
 3. One-sentence mode for newer AI assistants: a routine can be combined into one natural sentence, with a one-tap step-by-step fallback.
-4. System integration: App Intents and App Shortcuts ("Run Good Night in Voice Home" from Siri or Shortcuts), a configurable Home Screen widget (small, medium, large), and a Live Activity with a Stop button while a routine runs.
-5. Family mode: a locked screen of large buttons for elderly relatives and children, with labels in the family's own language (e.g. Vietnamese) while the speaker still hears the command it understands, plus an optional PIN.
+4. System integration: App Intents and App Shortcuts ("Run Good Night in Home Helper" from Siri or Shortcuts), a Home Screen widget, and a Live Activity with a Stop button.
+5. Family mode: a locked screen of large buttons for elderly relatives and children, with labels in the family's own language while the speaker hears the command it understands, plus an optional PIN.
 6. Rooms: commands are generated from the user's own room and device names, so they match the user's home.
 7. Voice Lab: choose voice, speed, pitch, volume and the pause after the wake word so the speaker recognizes the request reliably.
 
-In short, other apps tell users what to say; Voice Home says it for them. All assets are original.
+In short, other apps tell users what to say; Home Helper says it for them.
 
 TECHNICAL NOTES
 - Background audio only keeps a running routine speaking if the screen locks.
@@ -37,4 +38,4 @@ ADS
 The app is free and shows Google AdMob ads: a banner at the bottom of each tab, one app open ad when a session starts (on the first launch, after the welcome guide), and an interstitial at most every 90 seconds. Interstitials wait for a safe moment: never while the iPhone is speaking or the speaker is answering, never while typing or on another open screen. Ad audio is muted so it cannot reach the speaker. No ads in Family mode or during the welcome guide. Consent uses Google UMP, and tracking permission is asked with App Tracking Transparency; every feature works if the user declines.
 
 TRADEMARKS
-Voice Home is independent and not affiliated with Google LLC or Amazon.com, Inc. Assistant names appear only so users can choose which wake word to say (nominative use). They are not used in the app name, icon or keywords.
+Home Helper is independent and not affiliated with Google LLC or Amazon.com, Inc. "for Google Home" in the name only describes which speakers it works with (nominative use). Google names are not used in the icon, subtitle or keywords.

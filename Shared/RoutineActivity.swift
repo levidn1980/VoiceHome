@@ -18,7 +18,7 @@ struct RoutineActivityAttributes: ActivityAttributes {
 /// "Stop" button on the Live Activity. Runs inside the app, even from the Lock Screen.
 struct StopSpeakingIntent: LiveActivityIntent {
     static var title: LocalizedStringResource = "Stop Speaking"
-    static var description = IntentDescription("Stops the routine that Voice Home is speaking.")
+    static var description = IntentDescription("Stops the routine that Home Helper is speaking.")
 
     init() {}
 
