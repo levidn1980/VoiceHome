@@ -33,6 +33,8 @@ enum AdConfig {
     static let interstitialEvery: TimeInterval = 90
     /// After a command, wait this long so the smart speaker can answer before any ad.
     static let speakerAnswerTime: TimeInterval = 6
+    /// Shortest time between the end of one full-screen ad and the next.
+    static let minGapAfterFullScreen: TimeInterval = 5
 }
 
 /// Ad rules:
@@ -65,6 +67,12 @@ final class AdsManager: NSObject, ObservableObject {
     private var lastSpeechEndedAt: Date?
     private var keyboardVisible = false
     private var ticker: Task<Void, Never>?
+
+    /// First launch ever only: the first interstitial comes at the user's first action
+    /// (a command, a routine or a tab change) instead of after 90 seconds.
+    /// It never follows the app open ad directly: AdMob does not allow interstitials on app load.
+    private var firstVisitBreakArmed = false
+    private var userActedSinceArmed = false
 
     /// Automatic screenshots and the first-launch guide run without ads.
     private var disabledForScreenshots: Bool { UserDefaults.standard.bool(forKey: "skipOnboarding") }
@@ -168,6 +176,8 @@ final class AdsManager: NSObject, ObservableObject {
     private func beginSession(model: AppModel, coldStart: Bool) {
         sessionStartedAt = Date()
         appOpenShownThisSession = false
+        firstVisitBreakArmed = coldStart && launchCount == 1
+        userActedSinceArmed = false
         // Count the interstitial timer from the start of this session.
         lastFullScreenAt = nil
         Task { await showAppOpen(model: model) }
@@ -229,8 +239,15 @@ final class AdsManager: NSObject, ObservableObject {
         lastSpeechEndedAt = Date()
     }
 
-    /// Kept for the call site; the ticker already waits while the iPhone is speaking.
-    func speakingStarted() {}
+    /// The iPhone started speaking a command or routine: counts as the user's first action.
+    func speakingStarted() { userAction() }
+
+    /// Call on a natural break chosen by the user, such as switching tabs.
+    func userAction() {
+        guard firstVisitBreakArmed else { return }
+        userActedSinceArmed = true
+        Task { await tick() }
+    }
 
     /// True when an ad would not interrupt anything.
     private var isSafeMoment: Bool {
@@ -251,7 +268,10 @@ final class AdsManager: NSObject, ObservableObject {
         let model = AppModel.shared
         guard canShowAds, adsAllowed(model), let start = sessionStartedAt else { return }
         let since = lastFullScreenAt ?? start
-        guard Date().timeIntervalSince(since) >= AdConfig.interstitialEvery else { return }
+        let firstBreak = firstVisitBreakArmed && userActedSinceArmed
+        // Never straight after another full-screen ad, even for the first-visit break.
+        let wait = firstBreak ? AdConfig.minGapAfterFullScreen : AdConfig.interstitialEvery
+        guard Date().timeIntervalSince(since) >= wait else { return }
         if let t = interstitialLoadedAt, Date().timeIntervalSince(t) > 3600 { interstitial = nil }
         if interstitial == nil { await loadInterstitial(); return }
         guard isSafeMoment, let ad = interstitial else { return }
@@ -287,6 +307,7 @@ extension AdsManager: FullScreenContentDelegate {
             appOpenAd = nil
             Task { await loadAppOpen() }
         } else {
+            firstVisitBreakArmed = false
             interstitial = nil
             Task { await loadInterstitial() }
         }

@@ -35,7 +35,7 @@ PRIVACY
 No account and no analytics of our own. Commands, routines and settings stay on the device.
 
 ADS
-The app is free and shows Google AdMob ads: a banner at the bottom of each tab, one app open ad when a session starts (on the first launch, after the welcome guide), and an interstitial at most every 90 seconds. Interstitials wait for a safe moment: never while the iPhone is speaking or the speaker is answering, never while typing or on another open screen. Ad audio is muted so it cannot reach the speaker. No ads in Family mode or during the welcome guide. Consent uses Google UMP, and tracking permission is asked with App Tracking Transparency; every feature works if the user declines.
+Free with Google AdMob ads: a banner at the bottom of each tab, one app open ad when a session starts (on the first launch, after the welcome guide), and an interstitial every 90 seconds (first launch: the first one waits for the user's first action, never right after the app open ad). Interstitials wait for a safe moment: never while the iPhone is speaking or the speaker is answering, not while typing or on another screen. Ad audio is muted. No ads in Family mode or during the welcome guide. Consent uses Google UMP and App Tracking Transparency; every feature works if the user declines.
 
 TRADEMARKS
 Home Helper is independent and not affiliated with Google LLC or Amazon.com, Inc. "for Google Home" in the name only describes which speakers it works with (nominative use). Google names are not used in the icon, subtitle or keywords.

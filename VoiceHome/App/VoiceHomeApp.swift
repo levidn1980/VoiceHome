@@ -145,6 +145,7 @@ struct RootView: View {
                 .tag(3)
         }
         .tint(tabColor)
+        .onChange(of: selectedTab) { _, _ in ads.userAction() }   // a tab change is a natural break
     }
 
     private var typeSizes: ClosedRange<DynamicTypeSize> {
